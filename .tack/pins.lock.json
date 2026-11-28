@@ -29,9 +29,9 @@
     "type": "git",
     "url": "https://codeberg.org/deepzS2/demacz",
     "ref": "HEAD",
-    "rev": "c7502c73ce7cfdc6872f69e623f63fa0a872da6b",
-    "narHash": "sha256-zIaAgWxR7pc0SdJFfOlugSOii/f+1wKhowZnPiRxbQI=",
-    "lastModified": 1795790846
+    "rev": "3a805a137e4cccf774d4322afde165b275b6f11d",
+    "narHash": "sha256-Kz4dta/2rZ80dcRSdZ3U61MbdmCWENdFEWlG6+NBgaQ=",
+    "lastModified": 1795891576
   },
   "hjem": {
     "type": "github",
