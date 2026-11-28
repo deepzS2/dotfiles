@@ -12,6 +12,7 @@
     on = "niri msg action power-on-monitors";
     off = "niri msg action power-off-monitors";
   };
+
   mangoCmds = {
     on = "mmsg dispatch enable_monitor";
     off = "mmsg dispatch disable_monitor";
@@ -21,87 +22,73 @@
     if window-manager == "mango"
     then mangoCmds
     else niriCmds;
-
-  mkBlock = name: attrs: ''
-    ${name} {
-      ${lib.concatStringsSep "\n  " (lib.mapAttrsToList (k: v: "${k} = ${toString v}") attrs)}
-    }
-  '';
 in {
   options.idle = {
     lock = lib.mkOption {
       type = lib.types.int;
-      description = "Time in minutes to lock screen.";
+      description = "Time in seconds to lock screen.";
       example = 300;
     };
 
     dpms = lib.mkOption {
       type = lib.types.int;
-      description = "Time in minutes to shutdown monitors.";
+      description = "Time in seconds to turn off monitors.";
       example = 330;
     };
 
     suspend = lib.mkOption {
       type = lib.types.nullOr lib.types.int;
-      description = "Time in minutes to suspend.";
+      description = "Time in seconds to suspend.";
       example = 1800;
     };
   };
 
   config = {
-    packages = [pkgs.hypridle pkgs.brightnessctl];
+    packages = [
+      pkgs.swayidle
+      pkgs.brightnessctl
+    ];
 
-    xdg.config.files."hypr/hypridle.conf".text = lib.concatStringsSep "\n\n" (lib.filter (s: s != "") [
-      (mkBlock "general" {
-        lock_cmd = "sheez ipc call lockScreen toggle";
-        before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = commands.on;
-      })
+    xdg.config.files."swayidle/config".text = ''
+      timeout 150 'brightnessctl -s set 10'
+        resume 'brightnessctl -r'
 
-      (mkBlock "listener" {
-        timeout = 150;
-        on-timeout = "brightnessctl -s set 10";
-        on-resume = "brightnessctl -r";
-      })
+      timeout 150 'brightnessctl -sd rgb:kbd_backlight set 0'
+        resume 'brightnessctl -rd rgb:kbd_backlight'
 
-      (mkBlock "listener" {
-        timeout = 150;
-        on-timeout = "brightnessctl -sd rgb:kbd_backlight set 0";
-        on-resume = "brightnessctl -rd rgb:kbd_backlight";
-      })
+      timeout ${toString cfg.lock} 'loginctl lock-session'
 
-      (mkBlock "listener" {
-        timeout = cfg.lock;
-        on-timeout = "loginctl lock-session";
-      })
+      timeout ${toString cfg.dpms} '${commands.off}'
+        resume '${commands.on} && brightnessctl -r'
 
-      (mkBlock "listener" {
-        timeout = cfg.dpms;
-        on-timeout = commands.off;
-        on-resume = "${commands.on} && brightnessctl -r";
-      })
+      ${lib.optionalString (cfg.suspend != null) ''
+        timeout ${toString cfg.suspend} 'systemctl suspend'
+      ''}
 
-      (lib.optionalString (cfg.suspend != null)
-        (mkBlock "listener" {
-          timeout = cfg.suspend;
-          on-timeout = "systemctl suspend";
-        }))
-    ]);
+      lock 'sheez ipc call lockScreen toggle'
+      before-sleep 'loginctl lock-session'
+      after-resume '${commands.on}'
+    '';
 
-    systemd.services.hypridle = {
+    systemd.services.swayidle = {
       wantedBy = ["graphical-session.target"];
+
       unitConfig = {
+        Description = "Swayidle";
         ConditionEnvironment = "WAYLAND_DISPLAY";
-        Description = "hypridle";
         After = ["graphical-session.target"];
         PartOf = ["graphical-session.target"];
       };
+
       serviceConfig = {
-        ExecStart = "${lib.getExe pkgs.hypridle}";
-        Restart = "always";
-        RestartSec = "10";
+        ExecStart = "${lib.getExe pkgs.swayidle} -w";
+        Restart = "on-failure";
+        RestartSec = "5";
       };
-      restartTriggers = [config.xdg.config.files."hypr/hypridle.conf".source];
+
+      restartTriggers = [
+        config.xdg.config.files."swayidle/config".source
+      ];
     };
   };
 }
