@@ -1,3 +1,3 @@
 {pkgs, ...}: {
-  packages = [pkgs.discord];
+  packages = [pkgs.vesktop];
 }
