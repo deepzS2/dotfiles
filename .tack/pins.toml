@@ -48,7 +48,7 @@ group = "desktop"
 
 [inputs.nix-cachyos-kernel]
 url = "gh:xddxdd/nix-cachyos-kernel/release"
-frozen = "4a974e2f96527fab5dfd08efb7f04167f66057be"
+frozen = "d88f87339ebb0e4312c2c9bed72a267ded465b80"
 exclude_follow = ["nixpkgs"]
 
 [inputs.nixpkgs]
@@ -74,3 +74,6 @@ exclude_follow = ["nixpkgs"]
 [inputs.workmux]
 url = "gh:raine/workmux"
 group = "tools"
+
+[inputs.lanzaboote]
+url = "gh:nix-community/lanzaboote"

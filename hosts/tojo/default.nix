@@ -12,11 +12,6 @@
     ../../nixos/localsend.nix
   ];
 
-  bootloader = {
-    secure.enable = true;
-    windows.enable = true;
-  };
-
   network = {
     hostName = "tojo";
     wireless.enable = true;
