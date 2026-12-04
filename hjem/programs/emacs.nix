@@ -4,11 +4,9 @@
   self,
   inputs,
   ...
-}:
-let
+}: let
   emacsPkg = inputs.demacz.packages.${pkgs.stdenv.hostPlatform.system}.default;
-in
-{
+in {
   packages = [
     emacsPkg
     pkgs.hledger
