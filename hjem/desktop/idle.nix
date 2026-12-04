@@ -50,16 +50,13 @@ in {
     ];
 
     xdg.config.files."swayidle/config".text = ''
-      timeout 150 'brightnessctl -s set 10'
-        resume 'brightnessctl -r'
+      timeout 150 'brightnessctl -s set 10' resume 'brightnessctl -r'
 
-      timeout 150 'brightnessctl -sd rgb:kbd_backlight set 0'
-        resume 'brightnessctl -rd rgb:kbd_backlight'
+      timeout 150 'brightnessctl -sd rgb:kbd_backlight set 0' resume 'brightnessctl -rd rgb:kbd_backlight'
 
       timeout ${toString cfg.lock} 'loginctl lock-session'
 
-      timeout ${toString cfg.dpms} '${commands.off}'
-        resume '${commands.on} && brightnessctl -r'
+      timeout ${toString cfg.dpms} '${commands.off}' resume '${commands.on} && brightnessctl -r'
 
       ${lib.optionalString (cfg.suspend != null) ''
         timeout ${toString cfg.suspend} 'systemctl suspend'
