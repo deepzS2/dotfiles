@@ -8,7 +8,6 @@
     ../../nixos/fhs.nix
     ../../nixos/virtualisation.nix
     ../../nixos/gaming.nix
-    ../../nixos/eac.nix
     ../../nixos/localsend.nix
     ../../nixos/portal.nix
     ../../nixos/obs.nix
@@ -17,8 +16,11 @@
   network.hostName = "omi";
   system.stateVersion = "25.05";
 
-  bootloader.secure.enable = true;
-  gaming.eac.enable = true;
+  bootloader = {
+    secure.enable = true;
+    eac.enable = true;
+  };
+
   hardware.logitech.wireless.enable = true;
   services.ratbagd.enable = true;
   programs.solaar.enable = true;

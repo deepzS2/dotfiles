@@ -101,9 +101,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "d88f87339ebb0e4312c2c9bed72a267ded465b80",
-    "narHash": "sha256-T490QkgYd3gpWkrfGoVSA0aX7Z7f22gGEDiuqCmuDq0=",
-    "lastModified": 1796289943,
+    "rev": "3d3fd73bf8eec09af69a681c23321dadc091bae3",
+    "narHash": "sha256-XgLrUH85BRRXv9hZWb2MANTIr+LHpAbskvqNUOqY0ec=",
+    "lastModified": 1796360282,
     "public": true
   },
   "nixpkgs": {

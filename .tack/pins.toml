@@ -48,7 +48,7 @@ group = "desktop"
 
 [inputs.nix-cachyos-kernel]
 url = "gh:xddxdd/nix-cachyos-kernel/release"
-frozen = "d88f87339ebb0e4312c2c9bed72a267ded465b80"
+frozen = "3d3fd73bf8eec09af69a681c23321dadc091bae3"
 exclude_follow = ["nixpkgs"]
 
 [inputs.nixpkgs]

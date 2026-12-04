@@ -18,7 +18,7 @@
         formatter = pkgs.alejandra;
 
         packages = pkgs.lib.packagesFromDirectoryRecursive {
-          callPackage = pkgs.callPackage;
+          inherit (pkgs) callPackage;
           directory = ./packages;
         };
       };
