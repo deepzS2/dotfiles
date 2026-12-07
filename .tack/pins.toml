@@ -17,7 +17,7 @@ nixpkgs = "nixpkgs"
 url = "gh:Mic92/adios-flake"
 
 [inputs.demacz]
-url = "codeberg:deepzS2/demacz"
+url = "codeberg:deepzS2/demacz?ref=feature/literate-config-refactor"
 group = "tools"
 
 [inputs.hjem]

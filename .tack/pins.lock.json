@@ -1,7 +1,7 @@
 {
   "$declared": {
     "adios-flake": "github:Mic92/adios-flake",
-    "demacz": "git+https://codeberg.org/deepzS2/demacz",
+    "demacz": "git+https://codeberg.org/deepzS2/demacz?ref=feature/literate-config-refactor",
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
     "llm-agents": "github:numtide/llm-agents.nix",
@@ -29,10 +29,10 @@
   "demacz": {
     "type": "git",
     "url": "https://codeberg.org/deepzS2/demacz",
-    "ref": "HEAD",
-    "rev": "fce76a446c91140ccfb2d7a1ed9abbc2a4f32ae7",
-    "narHash": "sha256-omUIzNmskKBGipoZ52zOFFpCl89NAluNhlhiBe/QDVc=",
-    "lastModified": 1796253231
+    "ref": "refs/heads/feature/literate-config-refactor",
+    "rev": "0c4f85fe1bb5f568a19ceace6b6253105d22fcca",
+    "narHash": "sha256-vrAZFZleQaYjnflS5L0Nu3oe1OAIQmu4/XqXRsSD3GI=",
+    "lastModified": 1796686997
   },
   "hjem": {
     "type": "github",
