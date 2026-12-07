@@ -6,11 +6,24 @@
   ...
 }: let
   emacsPkg = inputs.demacz.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+  davmailPkg = pkgs.davmail.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      wrapProgram $out/bin/davmail \
+        --set SWT_GTK3 1 \
+        --set SWT_GTK4 0 \
+        --prefix LD_LIBRARY_PATH : ${
+          lib.makeLibraryPath [
+            pkgs.webkitgtk_4_1
+          ]
+        }
+    '';
+  });
 in {
   packages = [
     emacsPkg
+    davmailPkg
     pkgs.hledger
-    pkgs.davmail
   ];
 
   systemd.services = {
@@ -40,7 +53,7 @@ in {
       };
       serviceConfig = {
         Type = "exec";
-        ExecStart = "${lib.getExe pkgs.davmail} ${self}/config/davmail.properties";
+        ExecStart = "${lib.getExe davmailPkg} ${self}/config/davmail.properties";
         Restart = "on-failure";
 
         CapabilityBoundingSet = [""];
@@ -71,6 +84,12 @@ in {
         SystemCallFilter = "@system-service";
         SystemCallErrorNumber = "EPERM";
         UMask = "0077";
+        StateDirectory = "davmail";
+        StateDirectoryMode = "0700";
+        WorkingDirectory = "%S/davmail";
+        StandardOutput = "journal";
+        StandardError = "journal";
+        SyslogIdentifier = "davmail";
       };
     };
   };
