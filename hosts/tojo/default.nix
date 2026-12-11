@@ -51,7 +51,7 @@
       ../../hjem/desktop/mango.nix
       ../../hjem/desktop/idle.nix
       ../../hjem/desktop/launcher.nix
-      ../../hjem/desktop/scripts.nix
+      ../../hjem/desktop/scripts
       ../../hjem/desktop/media.nix
       ../../hjem/desktop/terminal.nix
       ../../hjem/desktop/theme.nix
