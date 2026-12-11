@@ -41,7 +41,6 @@
       ../../hjem/programs/browser.nix
       ../../hjem/programs/btop.nix
       ../../hjem/programs/discord.nix
-      ../../hjem/programs/drive.nix
       ../../hjem/programs/emacs.nix
       ../../hjem/programs/file-manager.nix
       ../../hjem/programs/git.nix
@@ -60,6 +59,7 @@
       ../../hjem/dev/javascript.nix
       ../../hjem/dev/rust.nix
 
+      ../../hjem/services/drive.nix
       ../../hjem/services/syncthing.nix
     ];
 
