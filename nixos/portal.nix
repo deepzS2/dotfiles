@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{pkgs, inputs, ...}: {
   systemd.user.services.xdg-desktop-portal-wlr = {
     environment.XDPW_PERSIST_MODE = "permanent";
   };
@@ -20,11 +20,13 @@
       pkgs.xdg-desktop-portal-gtk
       pkgs.xdg-desktop-portal-wlr
       pkgs.xdg-desktop-portal-gnome
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     config.mango = {
       default = ["gtk"];
 
+      "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
       "org.freedesktop.impl.portal.ScreenCast" = ["wlr"];
       "org.freedesktop.impl.portal.Screenshot" = ["wlr"];
     };

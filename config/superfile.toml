@@ -1,0 +1,4 @@
+theme = "matugen"
+nerdfont = true
+transparent_background = true
+zoxide_support = true

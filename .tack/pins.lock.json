@@ -5,6 +5,7 @@
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
     "llm-agents": "github:numtide/llm-agents.nix",
+    "luciole": "github:noctalia-dev/luciole",
     "mangowm": "github:mangowm/mango",
     "matugen": "github:InioX/Matugen",
     "niri": "github:sodiboo/niri-flake",
@@ -59,6 +60,15 @@
     "rev": "f8f2bdc8ced337b2c7d44b7b45c9442059cedfcb",
     "narHash": "sha256-v3ruPbCzTcJEGxOsvA/k0UXsnM1WQZrltW/uv0m9U50=",
     "lastModified": 1795746918,
+    "public": true
+  },
+  "luciole": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "luciole",
+    "rev": "f340211d9660e7f456b5d427e2ae3c5f4ef3e91d",
+    "narHash": "sha256-H9JtZpkWWjE2MiWTzySZHbEgytiay/io6oCPnd0v+NQ=",
+    "lastModified": 1796912008,
     "public": true
   },
   "mangowm": {

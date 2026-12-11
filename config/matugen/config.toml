@@ -35,11 +35,11 @@ output_path = '~/.config/rofi/colors.rasi'
 input_path = './templates/starship-colors.toml'
 output_path = '~/.config/starship.toml'
 
+[templates.superfile]
+input_path = './templates/superfile-colors.toml'
+output_path = '~/.config/superfile/theme/matugen.toml'
+
 [templates.tmux]
 input_path = './templates/tmux-colors.conf'
 output_path = '~/.config/tmux/colors-generated.conf'
 post_hook = 'tmux source-file ~/.config/tmux/colors-generated.conf'
-
-[templates.yazi]
-input_path = './templates/yazi-colors.toml'
-output_path = '~/.config/yazi/theme.toml'

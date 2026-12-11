@@ -16,11 +16,12 @@ in {
   };
 
   environment.shells = [pkgs.nushell];
+  services.gvfs.enable = true; # luciole requirements
 
   hjem = {
     clobberByDefault = true;
     specialArgs = {inherit inputs self;};
-    extraModules = hjemCore;
+    extraModules = hjemCore ++ [inputs.luciole.hjemModules.default];
 
     users.deepz = {
       directory = "/home/deepz";

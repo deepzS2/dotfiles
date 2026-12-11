@@ -16,7 +16,6 @@
   '';
 in {
   packages = [
-    pkgs.yazi
     pkgs.starship
     pkgs.bat
     pkgs.lazydocker

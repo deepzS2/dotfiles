@@ -228,7 +228,7 @@ window-rule {
 
 // Scratchpad
 window-rule {
-    match title="yazi-files"
+    match title="files"
     open-on-workspace "scratch"
     open-floating true
     default-column-width { fixed 1280; }
@@ -397,7 +397,7 @@ binds {
     Mod+Ctrl+9 { move-column-to-workspace 9; }
 
     // Scratchpad
-    Alt+Shift+F { spawn-sh "nscratch -t yazi-files -s \"foot -T yazi-files -o locked-title=yes yazi\""; }
+    Alt+Shift+F { spawn-sh "nscratch -t files -s \"foot -T files -o locked-title=yes superfile\""; }
     Alt+E { spawn-sh "nscratch -id Emacs -s emacs"; }
 
     // The following binds move the focused window in and out of a column.

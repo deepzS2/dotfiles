@@ -77,3 +77,6 @@ group = "tools"
 
 [inputs.lanzaboote]
 url = "gh:nix-community/lanzaboote"
+
+[inputs.luciole]
+url = "gh:noctalia-dev/luciole"
