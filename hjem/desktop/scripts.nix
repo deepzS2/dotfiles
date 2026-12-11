@@ -129,7 +129,7 @@ in {
       # Screenshot
       (pkgs.writeShellApplication {
         name = "screenshot";
-        runtimeInputs = [pkgs.grim pkgs.slurp pkgs.satty];
+        runtimeInputs = [pkgs.grim pkgs.slurp pkgs.satty pkgs.wl-clipboard];
         text = ''
           set -euo pipefail
           mkdir -p "$HOME/Pictures/Screenshots"
@@ -145,12 +145,6 @@ in {
               [ -z "$g" ] && exit 1
               grim -g "$g" "$filepath" ;;
 
-            freeze)
-              p=$(mktemp -u).fifo; mkfifo "$p"
-              wayfreeze --after-freeze-timeout 100 --after-freeze-cmd "echo > $p" & wp=$!
-              read -r < "$p"; grim "$filepath"
-              kill "$wp" 2>/dev/null; rm -f "$p" ;;
-
             freeze-region)
               p=$(mktemp -u).fifo; mkfifo "$p"
               wayfreeze --after-freeze-timeout 100 --after-freeze-cmd "echo > $p" & wp=$!
@@ -164,6 +158,8 @@ in {
 
             *) grim "$filepath" ;;
           esac
+
+          wl-copy < "$filepath"
         '';
       })
 
