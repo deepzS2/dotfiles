@@ -8,14 +8,14 @@
       pkgs.nerd-fonts.iosevka-term
       pkgs.roboto
       pkgs.icomoon-feather
-      pkgs.openmoji-color
+      pkgs.noto-fonts-color-emoji
     ];
 
     fontconfig = {
       enable = true;
       hinting.autohint = true;
       defaultFonts = {
-        emoji = ["OpenMoji Color"];
+        emoji = ["Noto Color Emoji"];
         monospace = ["Iosevka Nerd Font Mono"];
         sansSerif = ["Iosevka Nerd Font Propo"];
       };
