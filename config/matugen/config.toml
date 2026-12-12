@@ -8,6 +8,10 @@ output_path = '~/.config/btop/themes/matugen.theme'
 input_path = './templates/foot-colors.ini'
 output_path = '~/.config/foot/colors.ini'
 
+[templates.luciole]
+input_path = './templates/luciole-colors.toml'
+output_path = '~/.config/luciole/colors.toml'
+
 [templates.mango]
 input_path = './templates/mango-colors.conf'
 output_path = '~/.config/mango/colors.conf'

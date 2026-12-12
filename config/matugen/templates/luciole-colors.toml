@@ -1,0 +1,34 @@
+[dark]
+primary = "{{colors.dark.primary}}"
+on_primary = "{{colors.dark.on_primary}}"
+primary_container = "{{colors.dark.primary_container}}"
+on_primary_container = "{{colors.dark.on_primary_container}}"
+
+secondary = "{{colors.dark.secondary}}"
+on_secondary = "{{colors.dark.on_secondary}}"
+secondary_container = "{{colors.dark.secondary_container}}"
+on_secondary_container = "{{colors.dark.on_secondary_container}}"
+
+tertiary = "{{colors.dark.tertiary}}"
+on_tertiary = "{{colors.dark.on_tertiary}}"
+tertiary_container = "{{colors.dark.tertiary_container}}"
+on_tertiary_container = "{{colors.dark.on_tertiary_container}}"
+
+error = "{{colors.dark.error}}"
+on_error = "{{colors.dark.on_error}}"
+error_container = "{{colors.dark.error_container}}"
+on_error_container = "{{colors.dark.on_error_container}}"
+
+surface = "{{colors.dark.surface}}"
+surface_container_low = "{{colors.dark.surface_container_low}}"
+surface_container = "{{colors.dark.surface_container}}"
+surface_container_high = "{{colors.dark.surface_container_high}}"
+surface_container_highest = "{{colors.dark.surface_container_highest}}"
+on_surface = "{{colors.dark.on_surface}}"
+on_surface_variant = "{{colors.dark.on_surface_variant}}"
+
+outline_variant = "{{colors.dark.outline_variant}}"
+hover = "{{colors.dark.primary_container}}"
+on_hover = "{{colors.dark.on_primary_container}}"
+shadow = "{{colors.dark.shadow}}"
+scrim = "{{colors.dark.scrim}}"
