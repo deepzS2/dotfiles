@@ -273,7 +273,7 @@ binds {
     Super+Alt+L hotkey-overlay-title="Lock session" { spawn "sheez" "ipc" "call" "lockScreen" "toggle"; }
     Super+Escape hotkey-overlay-title="Toggle Power Menu" { spawn "sheez" "ipc" "call" "logout" "toggle"; }
     Alt+V hotkey-overlay-title="Clipboard History" { spawn-sh "cliphistory c"; }
-    Alt+T hotkey-overlay-title="Theme Switcher" { spawn-sh "theme-switcher"; }
+    Alt+T hotkey-overlay-title="Wallpaper Switcher" { spawn-sh "wallpaper-switcher"; }
     Alt+P hotkey-overlay-title="Password Manager" { spawn-sh "passmenu"; }
     Alt+N hotkey-overlay-title="Notifications" { spawn "sheez" "ipc" "call" "notifications" "toggle"; }
 

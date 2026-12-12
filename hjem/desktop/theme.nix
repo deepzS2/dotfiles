@@ -31,6 +31,7 @@ in {
 
   xdg.config.files = {
     "matugen".source = "${self}/config/matugen";
+    "gowall/config.yml".source = "${self}/config/gowall.yml";
 
     "gtk-3.0/settings.ini" = gtkSettingsIni;
     "gtk-4.0/settings.ini" = gtkSettingsIni;

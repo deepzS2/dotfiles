@@ -19,6 +19,6 @@ exec_bg keepassxc --minimized
 
 sleep 1
 
-if theme-switcher --restore 2>/dev/null; then
+if wallpaper-switcher --restore; then
   send_notification notify "Theme restored"
 fi

@@ -17,7 +17,7 @@
     [
       "cliphistory.rasi"
       "launcher.rasi"
-      "theme-switcher.rasi"
+      "wallpaper-palette-switcher.rasi"
       "wallpaper-switcher.rasi"
       "wifimenu-password.rasi"
       "wifimenu.rasi"

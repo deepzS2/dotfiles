@@ -129,9 +129,9 @@
     "type": "git",
     "url": "https://codeberg.org/deepzS2/nvimz",
     "ref": "HEAD",
-    "rev": "9c9f6cf9f9f687166b676806d7fd5347f5284844",
-    "narHash": "sha256-yf4aUhsXwsb6DfyA0k4PuVd2K5VmmaWFMjzM7bZl5Y4=",
-    "lastModified": 1796775992
+    "rev": "f267e5648b8b11a6df90c88b97d0d2c3d6d6a5f8",
+    "narHash": "sha256-RY1aiJbgbHAZKtqiXeyNG22HNBbRGro71umicvjiwbc=",
+    "lastModified": 1797042386
   },
   "pipewire-screenaudio": {
     "type": "github",

@@ -1,4 +1,8 @@
-{pkgs, self, ...}: {
+{
+  pkgs,
+  self,
+  ...
+}: {
   packages = [pkgs.superfile];
 
   programs.luciole = {

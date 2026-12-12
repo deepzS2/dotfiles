@@ -1,4 +1,8 @@
-{pkgs, inputs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   systemd.user.services.xdg-desktop-portal-wlr = {
     environment.XDPW_PERSIST_MODE = "permanent";
   };

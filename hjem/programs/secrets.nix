@@ -1,4 +1,8 @@
-{pkgs, lib, ...}: {
+{
+  pkgs,
+  lib,
+  ...
+}: {
   packages = [pkgs.age pkgs.passage pkgs.keepassxc];
 
   xdg.config.files."keepassxc/keepassxc.ini" = {

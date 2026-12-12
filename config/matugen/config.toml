@@ -1,10 +1,5 @@
 [config]
 
-
-[config.wallpaper]
-set = true
-command = "awww img --transition-type center {{ image }}"
-
 [templates.btop]
 input_path = './templates/btop.theme'
 output_path = '~/.config/btop/themes/matugen.theme'
@@ -16,16 +11,16 @@ output_path = '~/.config/foot/colors.ini'
 [templates.mango]
 input_path = './templates/mango-colors.conf'
 output_path = '~/.config/mango/colors.conf'
-post_hook = 'bash -c "if command -v mmsg >/dev/null 2>&1; then mmsg dispatch reload_config; fi"'
-
-[templates.niri]
-input_path = './templates/niri-colors.kdl'
-output_path = '~/.config/niri/colors.kdl'
-post_hook = 'bash -c "if command -v niri >/dev/null 2>&1; then niri msg action load-config-file; fi"'
+post_hook = 'bash -c "if command -v mmsg >/dev/null 2>&1; then mmsg dispatch reload_config || true; fi"'
 
 [templates.quickshell]
 input_path = './templates/quickshell-colors.json'
 output_path = '~/.config/sheez/colors.json'
+
+[templates.niri]
+input_path = './templates/niri-colors.kdl'
+output_path = '~/.config/niri/colors.kdl'
+post_hook = 'bash -c "if command -v niri >/dev/null 2>&1; then niri msg action load-config-file || true; fi"'
 
 [templates.rofi]
 input_path = './templates/rofi-colors.rasi'
@@ -42,4 +37,4 @@ output_path = '~/.config/superfile/theme/matugen.toml'
 [templates.tmux]
 input_path = './templates/tmux-colors.conf'
 output_path = '~/.config/tmux/colors-generated.conf'
-post_hook = 'tmux source-file ~/.config/tmux/colors-generated.conf'
+post_hook = 'bash -c "if command -v tmux >/dev/null 2>&1 && tmux list-sessions >/dev/null 2>&1; then tmux source-file ~/.config/tmux/colors-generated.conf; fi"'

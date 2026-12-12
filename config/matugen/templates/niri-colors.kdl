@@ -1,27 +1,27 @@
 layout {
     focus-ring {
-        active-color "{{colors.primary.default.hex}}"
-        inactive-color "{{colors.outline.default.hex}}"
-        urgent-color   "{{colors.error.default.hex}}"
+        active-color "{{ colors.dark.primary }}"
+        inactive-color "{{ colors.dark.outline_variant }}"
+        urgent-color "{{ colors.dark.error }}"
     }
 
     border {
-        active-color   "{{colors.primary.default.hex}}"
-        inactive-color "{{colors.outline.default.hex}}"
-        urgent-color   "{{colors.error.default.hex}}"
+        active-color "{{ colors.dark.primary }}"
+        inactive-color "{{ colors.dark.outline_variant }}"
+        urgent-color "{{ colors.dark.error }}"
     }
 
     shadow {
-        color "{{colors.shadow.default.hex}}70"
+        color "{{ palette.black_alpha_40 }}"
     }
 
     tab-indicator {
-        active-color   "{{colors.primary.default.hex}}"
-        inactive-color "{{colors.outline.default.hex}}"
-        urgent-color   "{{colors.error.default.hex}}"
+        active-color "{{ colors.dark.primary }}"
+        inactive-color "{{ colors.dark.outline_variant }}"
+        urgent-color "{{ colors.dark.error }}"
     }
 
     insert-hint {
-        color "{{colors.primary.default.hex}}80"
+        color "{{ palette.white_alpha_16 }}"
     }
 }
