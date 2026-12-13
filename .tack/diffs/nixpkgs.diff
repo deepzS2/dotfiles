@@ -1,0 +1,634 @@
+diff --git a/pkgs/by-name/di/discord-phoenix/darwin.nix b/pkgs/by-name/di/discord-phoenix/darwin.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix/darwin.nix
+@@ -0,0 +1,62 @@
++{
++  stdenvNoCC,
++  brotli,
++  makeBinaryWrapper,
++  python3,
++  pname,
++  version,
++  src,
++  passthru,
++  meta,
++  desktopName,
++  wrapperArgs,
++}:
++
++stdenvNoCC.mkDerivation {
++  inherit
++    pname
++    version
++    src
++    passthru
++    ;
++  meta = meta // {
++    mainDarwinApp = "${desktopName}.app";
++  };
++  strictDeps = true;
++  nativeBuildInputs = [
++    brotli
++    makeBinaryWrapper
++    python3
++  ];
++  dontUnpack = true;
++  # Preserve the signatures on the application and its bundled frameworks
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    app="$out/Applications/${desktopName}.app"
++    mkdir -p "$app" "$out/bin"
++    brotli -dc "$src" | tar -xf - -C "$app" --strip-components=2 --wildcards 'files/*.app/*'
++
++    # Direct launches need the executable and environment used by Launch Services
++    executable=$(python3 - "$app/Contents/Info.plist" <<'PY'
++    import plistlib
++    import sys
++
++    with open(sys.argv[1], "rb") as f:
++        info = plistlib.load(f)
++    print(info["CFBundleExecutable"])
++    with open("wrapper-args", "wb") as f:
++        for key, value in info.get("LSEnvironment", {}).items():
++            f.write(b"--set-default\0" + key.encode() + b"\0" + value.encode() + b"\0")
++    PY
++    )
++    test -x "$app/Contents/MacOS/$executable"
++    mapfile -d "" -t args < wrapper-args
++    makeBinaryWrapper "$app/Contents/MacOS/$executable" "$out/bin/${pname}" \
++      "''${args[@]}" ${wrapperArgs}
++
++    runHook postInstall
++  '';
++}
+diff --git a/pkgs/by-name/di/discord-phoenix/linux.nix b/pkgs/by-name/di/discord-phoenix/linux.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix/linux.nix
+@@ -0,0 +1,246 @@
++{
++  lib,
++  stdenv,
++  pkgs,
++  buildFHSEnv,
++  brotli,
++  autoPatchelfHook,
++  addDriverRunpath,
++  wrapGAppsHook3,
++  makeDesktopItem,
++  makeShellWrapper,
++  mesa,
++  patchelf,
++  runCommand,
++  pname,
++  version,
++  src,
++  passthru,
++  meta,
++  desktopName,
++  launcher,
++  commandLineArgs,
++  wrapperArgs,
++  useFHSEnv,
++}:
++
++let
++  inherit (stdenv.hostPlatform) isAarch64;
++  inherit (addDriverRunpath) driverLink;
++  installPayload = ''
++    mkdir -p "$app"
++    brotli -dc "$src" | tar -xf - --strip-components=1 -C "$app" files
++    # Some releases name the host after the channel launcher
++    if [[ ! -x "$app/bin/discord-phoenix" ]]; then
++      test -x "$app/bin/${launcher}"
++      ln -s "${launcher}" "$app/bin/discord-phoenix"
++    fi
++  '';
++  appId = "com.discord.libdiscord";
++  desktopItem = makeDesktopItem {
++    name = if pname == "discord-phoenix" then appId else pname;
++    inherit desktopName;
++    genericName = "Instant Messenger";
++    exec = "${pname} %u";
++    icon = if isAarch64 then appId else "internet-chat";
++    mimeTypes = [ "x-scheme-handler/discord" ];
++    startupWMClass = appId;
++    categories = [
++      "Network"
++      "InstantMessaging"
++    ];
++  };
++  installDesktop = ''
++    mkdir -p "$out/share"
++    ln -s ${desktopItem}/share/applications "$out/share/applications"
++    ${
++      if pname == "discord-phoenix" then
++        ''
++          ln -s "$app/share/doc" "$out/share/doc"
++        ''
++      else
++        ''
++          mkdir -p "$out/share/doc"
++          ln -s "$app/share/doc" "$out/share/doc/${pname}"
++        ''
++    }
++    ${lib.optionalString isAarch64 ''
++      ln -s "$app/share/icons" "$out/share/icons"
++    ''}
++  '';
++  runtimeFor =
++    p: with p; {
++      linked = [
++        alsa-lib
++        at-spi2-core
++        cairo
++        cups.lib
++        dbus.lib
++        expat
++        glib
++        libgbm
++        libx11
++        libxcb
++        libxcomposite
++        libxdamage
++        libxext
++        libxfixes
++        libxkbcommon
++        libxrandr
++        nspr
++        nss
++        pango
++        systemdLibs
++      ];
++      # Loaded at runtime by the host, media process and CEF helpers
++      dlopen = [
++        curl.out
++        fontconfig
++        gdk-pixbuf
++        # Phoenix opens libgstapp-1.0.so.0 by name during video playback
++        gst_all_1.gst-plugins-base
++        gst_all_1.gstreamer
++        gtk3
++        krb5.lib
++        libglvnd
++        # Also linked by the media engine, but CEF loads it by name
++        libpulseaudio
++        libva
++        libxcursor
++        pciutils
++        pipewire
++        speechd-minimal
++        vulkan-loader
++        wayland
++      ];
++      gioModules = [ glib-networking ];
++      gstPlugins = with gst_all_1; [
++        gst-libav
++        gst-plugins-bad
++        gst-plugins-good
++      ];
++      tools = [
++        pciutils
++        xdg-utils
++        zenity
++      ];
++    };
++  common = {
++    inherit
++      pname
++      version
++      src
++      passthru
++      meta
++      ;
++  };
++in
++if useFHSEnv then
++  buildFHSEnv (
++    finalAttrs:
++    let
++      payload =
++        runCommand "${finalAttrs.pname}-payload-${finalAttrs.version}"
++          {
++            # Keep channel-specific allowUnfreePredicate rules effective
++            inherit (finalAttrs) pname version src;
++            meta = { inherit (meta) license platforms sourceProvenance; };
++            nativeBuildInputs = [ brotli ];
++          }
++          ''
++            app="$out"
++            ${installPayload}
++          '';
++    in
++    common
++    // {
++      passthru = passthru // {
++        inherit payload;
++      };
++      runScript = lib.escapeShellArgs ([ "${payload}/bin/discord-phoenix" ] ++ commandLineArgs);
++      profile = ''
++        export GIO_EXTRA_MODULES=/usr/lib/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}
++      '';
++      targetPkgs =
++        p:
++        let
++          runtime = runtimeFor p;
++        in
++        runtime.linked
++        ++ runtime.dlopen
++        ++ runtime.gioModules
++        ++ runtime.gstPlugins
++        ++ runtime.tools
++        ++ [ p.mesa ];
++      extraInstallCommands = ''
++        app=${payload}
++        ${installDesktop}
++      '';
++    }
++  )
++else
++  let
++    runtime = runtimeFor pkgs;
++  in
++  stdenv.mkDerivation (
++    common
++    // {
++      strictDeps = true;
++      dontUnpack = true;
++      dontStrip = true;
++      dontWrapGApps = true;
++      nativeBuildInputs = [
++        autoPatchelfHook
++        brotli
++        makeShellWrapper
++        patchelf
++        wrapGAppsHook3
++      ];
++      buildInputs =
++        runtime.linked
++        ++ runtime.dlopen
++        ++ runtime.gioModules
++        ++ runtime.gstPlugins
++        ++ [ stdenv.cc.cc.lib ];
++      autoPatchelfFlags = [ "--preserve-origin" ];
++      appendRunpaths = map (pkg: "${lib.getLib pkg}/lib") runtime.dlopen ++ [
++        "${driverLink}/lib"
++      ];
++      installPhase = ''
++        runHook preInstall
++        app="$out/opt/${pname}"
++        ${installPayload}
++        # The sandboxed helper loads OpenH264 from a memfd without a runpath
++        helper="$app/lib/discord-phoenix/discord-openh264-helper"
++        if [[ -x "$helper" ]]; then
++          patchelf --add-needed libstdc++.so.6 "$helper"
++        fi
++        ${installDesktop}
++        runHook postInstall
++      '';
++      preFixup = ''
++        mkdir -p "$out/bin"
++        # Host drivers outside NixOS may need libraries outside the Nix closure
++        makeShellWrapper "$out/opt/${pname}/bin/discord-phoenix" "$out/bin/${pname}" \
++          --run '
++            if [[ ! -d ${driverLink}/share/vulkan/icd.d &&
++                  ! -v VK_DRIVER_FILES && ! -v VK_ICD_FILENAMES && ! -v VK_ADD_DRIVER_FILES ]]; then
++              export VK_DRIVER_FILES=${mesa}/share/vulkan/icd.d
++              if [[ ! -v VK_IMPLICIT_LAYER_PATH && ! -v VK_ADD_IMPLICIT_LAYER_PATH ]]; then
++                export VK_ADD_IMPLICIT_LAYER_PATH=${mesa}/share/vulkan/implicit_layer.d
++              fi
++            fi
++            if [[ ! -d ${driverLink}/share/glvnd/egl_vendor.d &&
++                  ! -v __EGL_VENDOR_LIBRARY_DIRS && ! -v __EGL_VENDOR_LIBRARY_FILENAMES ]]; then
++              export __EGL_VENDOR_LIBRARY_DIRS=${mesa}/share/glvnd/egl_vendor.d
++            fi
++            if [[ ! -d ${driverLink}/lib/dri && ! -v LIBVA_DRIVERS_PATH ]]; then
++              export LIBVA_DRIVERS_PATH=${mesa}/lib/dri
++            fi
++          ' \
++          "''${gappsWrapperArgs[@]}" \
++          ${wrapperArgs} \
++          --suffix PATH : ${lib.makeBinPath runtime.tools}
++      '';
++    }
++  )
+diff --git a/pkgs/by-name/di/discord-phoenix/package.nix b/pkgs/by-name/di/discord-phoenix/package.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  stdenvNoCC,
++  callPackage,
++  fetchurl,
++  pname ? "discord-phoenix",
++  channel ? null,
++  # One argument per item. On Darwin this only affects the CLI wrapper
++  commandLineArgs ? [ ],
++  useFHSEnv ? true,
++}:
++
++let
++  sources = lib.importJSON ./sources.json;
++  inherit (stdenvNoCC.hostPlatform) system;
++  channels =
++    if channel == null then
++      [
++        "stable"
++        "development"
++      ]
++    else
++      [ channel ];
++  channelSources = release: sources.${release} or { };
++  selectedChannel = lib.findFirst (
++    release: (channelSources release) ? ${system}
++  ) (builtins.head channels) channels;
++  source =
++    (channelSources selectedChannel).${system}
++      or (throw "discord-phoenix: no ${selectedChannel} build for ${system}");
++  channelName = if selectedChannel == "ptb" then "PTB" else lib.toSentenceCase selectedChannel;
++  desktopName =
++    if pname == "discord-phoenix" then "Discord Phoenix" else "Discord Phoenix ${channelName}";
++  mkLinux =
++    useFHSEnv:
++    callPackage ./linux.nix (
++      platformArgs
++      // {
++        inherit commandLineArgs useFHSEnv;
++        launcher = "Discord${lib.optionalString (selectedChannel != "stable") channelName}";
++      }
++    );
++  platformArgs = {
++    inherit pname desktopName;
++    wrapperArgs = lib.concatMapStringsSep " " (
++      arg: "--add-flag ${lib.escapeShellArg arg}"
++    ) commandLineArgs;
++    inherit (source) version;
++    src = fetchurl {
++      inherit (source) url hash;
++      name = "discord-phoenix-${selectedChannel}-${source.version}-${system}.distro";
++    };
++    passthru =
++      lib.optionalAttrs (channel == null) {
++        updateScript = {
++          command = ./update.sh;
++          supportedFeatures = [ "commit" ];
++        };
++      }
++      // lib.optionalAttrs stdenvNoCC.hostPlatform.isLinux {
++        tests.noFHSEnv = mkLinux false;
++      };
++    meta = {
++      description = "Discord's native desktop client (${selectedChannel} channel)";
++      homepage = "https://discord.com/";
++      license = lib.licenses.unfree;
++      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++      maintainers = [ lib.maintainers._4evy ];
++      platforms = lib.unique (
++        lib.concatMap (release: builtins.attrNames (channelSources release)) channels
++      );
++      mainProgram = pname;
++    };
++  };
++in
++if stdenvNoCC.hostPlatform.isDarwin then
++  callPackage ./darwin.nix platformArgs
++else
++  mkLinux useFHSEnv
+diff --git a/pkgs/by-name/di/discord-phoenix/sources.json b/pkgs/by-name/di/discord-phoenix/sources.json
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix/sources.json
+@@ -0,0 +1,55 @@
++{
++  "canary": {
++    "aarch64-darwin": {
++      "version": "2.0.101555",
++      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101555/full.distro",
++      "hash": "sha256:a96dc5287ae4da71274b7bbc19e53aa851d527484139065a1a202f59536cec7b"
++    },
++    "x86_64-linux": {
++      "version": "2.0.101555",
++      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101555/full.distro",
++      "hash": "sha256:0523be7ab4b6dff52259deceabefd381fffce783cb2c73e1cd500b190413a6c9"
++    }
++  },
++  "development": {
++    "aarch64-darwin": {
++      "version": "2.0.101497",
++      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101497/full.distro",
++      "hash": "sha256:addda42c939ef0264ad267a50edc72b5c7d8d12498235ce586051df477fc4b53"
++    },
++    "aarch64-linux": {
++      "version": "2.0.2",
++      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.2/full.distro",
++      "hash": "sha256:86d0af33f9defaaae2e30450b5edc7518e26c1c74f3fedf28d051ff59846c403"
++    },
++    "x86_64-linux": {
++      "version": "2.0.101497",
++      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101497/full.distro",
++      "hash": "sha256:121dc68dd1ce3b1106cf640c0fa1a60000a1eda8c76a69e55b255a59454deec4"
++    }
++  },
++  "ptb": {
++    "aarch64-darwin": {
++      "version": "2.0.101505",
++      "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.101505/full.distro",
++      "hash": "sha256:f9ab9a0454eca60d0ca6a9366445d2169190602f1e93bc045a6ac525e7f6dbe5"
++    },
++    "x86_64-linux": {
++      "version": "2.0.101505",
++      "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.101505/full.distro",
++      "hash": "sha256:00a881115473faf4dd542eb3b60fc1a2d51c2f28e4e4bc7975fe15ef20bc0a8e"
++    }
++  },
++  "stable": {
++    "aarch64-darwin": {
++      "version": "2.0.101321",
++      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101321/full.distro",
++      "hash": "sha256:ba983368bb65394683e5b7fcad5e15800ddbc1ef2a480c165199131518e33e93"
++    },
++    "x86_64-linux": {
++      "version": "2.0.101321",
++      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
++      "hash": "sha256:50cbc79631bd1f426f01b775333c0c2d579aa4e565c227d8bbb5fe38c6128577"
++    }
++  }
++}
+diff --git a/pkgs/by-name/di/discord-phoenix/update.sh b/pkgs/by-name/di/discord-phoenix/update.sh
+new file mode 100755
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix/update.sh
+@@ -0,0 +1,91 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq
++# shellcheck shell=bash
++set -euo pipefail
++
++sources=$(dirname -- "$0")/sources.json
++work=$(mktemp -d "${sources}.XXXXXX")
++trap 'rm -rf -- "$work"' EXIT
++
++endpoint=https://updates.discord.com/distributions/phoenix/manifests/latest
++downloads=()
++declare -A targets
++queue() {
++  local system=$1 platform=$2 arch=$3 channel=$4
++  local key="$channel-$system"
++  downloads+=(--output "$work/$key" "$endpoint?channel=$channel&platform=$platform&arch=$arch")
++  targets[$key]="$platform/$arch"
++}
++
++for channel in canary development ptb stable; do
++  queue aarch64-darwin osx arm64 "$channel"
++  queue x86_64-linux linux x64 "$channel"
++  queue aarch64-linux linux arm64 "$channel"
++done
++
++curl --disable --silent --show-error --parallel --parallel-max 4 --fail-early \
++  --retry 2 --retry-max-time 60 --max-time 30 --write-out '%{http_code} %{filename_effective}\n' \
++  "${downloads[@]}" > "$work/status"
++
++while read -r status manifest; do
++  key=${manifest##*/}
++  channel=${key%%-*}
++  system=${key#*-}
++  if [[ $status != 200 ]]; then
++    # Discord returns this response for unpublished ARM64 Linux channels
++    if [[ $system == aarch64-linux && $status == 500 &&
++      $(< "$manifest") == "could not build manifest" ]] &&
++      jq -e --arg channel "$channel" --arg system "$system" \
++        '.[$channel][$system] == null' "$sources" > /dev/null; then
++      continue
++    fi
++    printf '%s: manifest request returned HTTP %s\n' "$key" "$status" >&2
++    exit 1
++  fi
++
++  jq -es --arg system "$system" --arg target "${targets[$key]}" --arg channel "$channel" '
++    if length != 1 then error("expected one manifest")
++    elif .[0].required_modules == [] then .[0].full
++    else error("standalone host cannot supply required_modules=\(.[0].required_modules)")
++    end
++    | if (.host_version | type == "array" and length >= 2 and
++        all(.[]; type == "number" and . >= 0 and . == floor)) | not
++      then error("invalid host version") end
++    | (.host_version | join(".")) as $version
++    | if .url != "https://\($channel).dl2.discordapp.net/distro/phoenix/\($channel)/\($target)/\($version)/full.distro"
++      then error("unexpected download URL: \(.url)") end
++    | if .package_sha256 | test("\\A[0-9a-f]{64}\\z") | not
++      then error("invalid package hash") end
++    | {($channel): {($system): {version: $version, url, hash: ("sha256:" + .package_sha256)}}}' \
++    "$manifest" > "$manifest.json" || {
++    printf '%s: invalid Phoenix manifest\n' "$key" >&2
++    exit 1
++  }
++done < "$work/status"
++jq -s 'reduce .[] as $entry ({}; . * $entry)' "$work"/*.json > "$work/sources.json"
++
++changes=$(jq -n --slurpfile old "$sources" --slurpfile new "$work/sources.json" --arg file "$sources" '
++  $old[0] as $before | $new[0] as $after
++  | [
++      ($before * $after) | to_entries[]
++      | .key as $channel | .value | keys[] as $system
++      | $before[$channel][$system] as $from
++      | $after[$channel][$system] as $to
++      | select($from != $to)
++      | "\($channel) (\($system)): " +
++        (if $from.version == $to.version then "\($to.version) (source changed)"
++         else "\($from.version // "unavailable") -> \($to.version // "unavailable")"
++         end)
++    ] as $changes
++  | if $changes == [] then []
++    else [{
++      attrPath: "discord-phoenix",
++      files: [$file],
++      commitMessage: "discord-phoenix: update channel sources",
++      commitBody: ($changes | join("\n"))
++    }]
++    end')
++if [[ $changes != '[]' ]]; then
++  mv -- "$work/sources.json" "$sources"
++fi
++printf '%s\n' "$changes"
+diff --git a/pkgs/by-name/di/discord-phoenix-canary/package.nix b/pkgs/by-name/di/discord-phoenix-canary/package.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix-canary/package.nix
+@@ -0,0 +1,14 @@
++{
++  discord-phoenix,
++  commandLineArgs ? [ ],
++  ...
++}@args:
++
++discord-phoenix.override (
++  {
++    pname = "discord-phoenix-canary";
++    channel = "canary";
++    inherit commandLineArgs;
++  }
++  // removeAttrs args [ "discord-phoenix" ]
++)
+diff --git a/pkgs/by-name/di/discord-phoenix-development/package.nix b/pkgs/by-name/di/discord-phoenix-development/package.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix-development/package.nix
+@@ -0,0 +1,14 @@
++{
++  discord-phoenix,
++  commandLineArgs ? [ ],
++  ...
++}@args:
++
++discord-phoenix.override (
++  {
++    pname = "discord-phoenix-development";
++    channel = "development";
++    inherit commandLineArgs;
++  }
++  // removeAttrs args [ "discord-phoenix" ]
++)
+diff --git a/pkgs/by-name/di/discord-phoenix-ptb/package.nix b/pkgs/by-name/di/discord-phoenix-ptb/package.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix-ptb/package.nix
+@@ -0,0 +1,14 @@
++{
++  discord-phoenix,
++  commandLineArgs ? [ ],
++  ...
++}@args:
++
++discord-phoenix.override (
++  {
++    pname = "discord-phoenix-ptb";
++    channel = "ptb";
++    inherit commandLineArgs;
++  }
++  // removeAttrs args [ "discord-phoenix" ]
++)
+diff --git a/pkgs/by-name/di/discord-phoenix-stable/package.nix b/pkgs/by-name/di/discord-phoenix-stable/package.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/di/discord-phoenix-stable/package.nix
+@@ -0,0 +1,14 @@
++{
++  discord-phoenix,
++  commandLineArgs ? [ ],
++  ...
++}@args:
++
++discord-phoenix.override (
++  {
++    pname = "discord-phoenix-stable";
++    channel = "stable";
++    inherit commandLineArgs;
++  }
++  // removeAttrs args [ "discord-phoenix" ]
++)

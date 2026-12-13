@@ -53,6 +53,7 @@ exclude_follow = ["nixpkgs"]
 
 [inputs.nixpkgs]
 url = "gh:nixos/nixpkgs/nixos-unstable"
+patches = ["https://github.com/NixOS/nixpkgs/pull/600743"]
 
 [inputs.nvimz]
 url = "codeberg:deepzS2/nvimz"
