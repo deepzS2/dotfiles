@@ -18,6 +18,17 @@ in {
   environment.shells = [pkgs.nushell];
   services.gvfs.enable = true; # luciole requirements
 
+  # make polkit work with keepassxc
+  security.polkit.enable = true;
+  environment.systemPackages = [
+    (pkgs.runCommand "keepassxc-polkit-policy" {} ''
+      mkdir -p $out/share/polkit-1/actions
+
+      cp ${pkgs.keepassxc}/share/polkit-1/actions/*.policy \
+      $out/share/polkit-1/actions/
+    '')
+  ];
+
   hjem = {
     clobberByDefault = true;
     specialArgs = {inherit inputs self;};
