@@ -1,7 +1,7 @@
 {
   "$declared": {
     "adios-flake": "github:Mic92/adios-flake",
-    "demacz": "git+https://codeberg.org/deepzS2/demacz?ref=feature/literate-config-refactor",
+    "demacz": "git+https://codeberg.org/deepzS2/demacz",
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
     "llm-agents": "github:numtide/llm-agents.nix",
@@ -15,7 +15,6 @@
     "nvimz": "git+https://codeberg.org/deepzS2/nvimz",
     "pipewire-screenaudio": "github:IceDBorn/pipewire-screenaudio",
     "sheez": "github:deepzS2/sheez",
-    "tack": "github:manic-systems/tack",
     "workmux": "github:raine/workmux"
   },
   "adios-flake": {
@@ -30,18 +29,18 @@
   "demacz": {
     "type": "git",
     "url": "https://codeberg.org/deepzS2/demacz",
-    "ref": "refs/heads/feature/literate-config-refactor",
-    "rev": "0c4f85fe1bb5f568a19ceace6b6253105d22fcca",
-    "narHash": "sha256-vrAZFZleQaYjnflS5L0Nu3oe1OAIQmu4/XqXRsSD3GI=",
-    "lastModified": 1796686997
+    "ref": "HEAD",
+    "rev": "bdd71501c2fd5ef34f14361dc6a91ca447950b5c",
+    "narHash": "sha256-FSVvyNCQ3HhuJ1lmQ+wa97DAwP/rqwi5j+rhF/DF1OE=",
+    "lastModified": 1797476591
   },
   "hjem": {
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "414dbed9d65167f7a062d6292fe24eaf3f359ac7",
-    "narHash": "sha256-m0Dmp18AtrsD+X4HXRQ/jfEU7jg89P+7kjUf+Raz0t0=",
-    "lastModified": 1795415752,
+    "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
+    "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
+    "lastModified": 1797214812,
     "public": true
   },
   "lanzaboote": {
@@ -57,27 +56,27 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "f8f2bdc8ced337b2c7d44b7b45c9442059cedfcb",
-    "narHash": "sha256-v3ruPbCzTcJEGxOsvA/k0UXsnM1WQZrltW/uv0m9U50=",
-    "lastModified": 1795746918,
+    "rev": "b6fdccb5472fc051618892c53d1b91872a4ef796",
+    "narHash": "sha256-cd/GUxQE+ODsSgVeCuo190BjxawKL6IcI2RjtasENCw=",
+    "lastModified": 1797466257,
     "public": true
   },
   "luciole": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "luciole",
-    "rev": "f340211d9660e7f456b5d427e2ae3c5f4ef3e91d",
-    "narHash": "sha256-H9JtZpkWWjE2MiWTzySZHbEgytiay/io6oCPnd0v+NQ=",
-    "lastModified": 1796912008,
+    "rev": "284f6d1dfcbaad1f9a6a44ac4f2f0e4b1c6d99ea",
+    "narHash": "sha256-TfKjkZi1GoWGFcLOz9zyTIHilzwN0/C0A1QafXt2mTw=",
+    "lastModified": 1797438370,
     "public": true
   },
   "mangowm": {
     "type": "github",
     "owner": "mangowm",
     "repo": "mango",
-    "rev": "f3b4a5aa38e9a451d6f5f56a1910ccb26aaa3794",
-    "narHash": "sha256-REdqOAC5ysisj8v2+/Aml3rgOen4PR8ME95JnDeZy78=",
-    "lastModified": 1795786626,
+    "rev": "da3e718d141c842e7f295767c28c11fd3c665901",
+    "narHash": "sha256-k+YTH+pkyVUI6kQ8nMxC1yJVGDgKsntwW9pxCOJqwUo=",
+    "lastModified": 1797477629,
     "public": true
   },
   "matugen": {
@@ -111,41 +110,41 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "3d3fd73bf8eec09af69a681c23321dadc091bae3",
-    "narHash": "sha256-XgLrUH85BRRXv9hZWb2MANTIr+LHpAbskvqNUOqY0ec=",
-    "lastModified": 1796360282,
+    "rev": "de6ee922814c9708c446f0f8849f4df16917463d",
+    "narHash": "sha256-ZirLEj2iqVsiz/ZiS8iwB35htdojlofaQ7oFRF3Q1ik=",
+    "lastModified": 1797464665,
     "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
-    "lastModified": 1796840808,
+    "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+    "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+    "lastModified": 1797333387,
     "patched": {
-      "path": "/nix/store/v7cl9nkjvnl0w5x0qnsrn8v8dq5xjdib-source",
-      "narHash": "sha256-yTgKPLd/JL5x2cA2ZIVt7GhC18fcz3XoOozvNsjRuP4=",
-      "lastModified": 1796840808,
+      "path": "/nix/store/2n6ap97d3d8ksbpw248j4z60l5h9fbak-source",
+      "narHash": "sha256-rWyDiY1eyYzF8N1TvtE1+UGabu8Qg7Qeg+aRUSkAX1Q=",
+      "lastModified": 1797333387,
       "patches": [
         {
           "source": "https://github.com/NixOS/nixpkgs/pull/600743",
           "url": "https://github.com/NixOS/nixpkgs/pull/600743",
           "file": "patches/nixpkgs/pr-600743.patch",
-          "sha256": "6a78c17fa66a48dc3137f4b4bbe60c6b4481a042b966553df5432818ad523c64",
-          "head": "11b9cf58693bd170ba52d0f7d85fac1e5908307f"
+          "sha256": "fa1f422d1aa996070a98854d18e73f31a2b409aa0eac79146ce35a43a0c8b5ea",
+          "head": "a7fd80ac28d776cc74469099e218c4595cc6b0da"
         }
       ],
-      "diff": "d5041ad9a6b28ea2f4d15198577bb90aa460208f830b3c8e4313db9d69327c63"
+      "diff": "1388504e33e28c866c513b2866c4015f9ccefc3f4a0b581f40357e9b67cc9e28"
     }
   },
   "nvimz": {
     "type": "git",
     "url": "https://codeberg.org/deepzS2/nvimz",
     "ref": "HEAD",
-    "rev": "f267e5648b8b11a6df90c88b97d0d2c3d6d6a5f8",
-    "narHash": "sha256-RY1aiJbgbHAZKtqiXeyNG22HNBbRGro71umicvjiwbc=",
-    "lastModified": 1797042386
+    "rev": "7dae8ddb54d93b49cec85424e87b5f0cd671da86",
+    "narHash": "sha256-OgGIjEfc+7yqH+UoZC/pHpU8rZWfLGHPbs44MmPQ0lk=",
+    "lastModified": 1797480980
   },
   "pipewire-screenaudio": {
     "type": "github",
@@ -165,22 +164,13 @@
     "lastModified": 1795757327,
     "public": true
   },
-  "tack": {
-    "type": "github",
-    "owner": "manic-systems",
-    "repo": "tack",
-    "rev": "673997981720feebb3870645932b6cfe6657db9f",
-    "narHash": "sha256-iRVnAKvQh5vC76QppovlxTklJf98EA+GYEY91loasy4=",
-    "lastModified": 1795748364,
-    "public": true
-  },
   "workmux": {
     "type": "github",
     "owner": "raine",
     "repo": "workmux",
-    "rev": "ac4cb781ea6e4fa47233f52664f6a84c0522e5d9",
-    "narHash": "sha256-LsYoCFcw5swN2hpLlAlvqWK8FnrY8XX65Z3ULdavMaU=",
-    "lastModified": 1795723046,
+    "rev": "d4689406875ec322f78a913952d84022c5a417ab",
+    "narHash": "sha256-VRNffmXla8YFcIq2plCT6P1n8kKnqHt1EnsS4HoBPgY=",
+    "lastModified": 1797413172,
     "public": true
   }
 }

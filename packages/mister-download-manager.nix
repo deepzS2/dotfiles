@@ -29,11 +29,11 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "misterdownloadmanager";
-    version = "0.5.2";
+    version = "0.6.0";
 
     src = fetchurl {
       url = "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v${finalAttrs.version}/MisterDownloadManager-${finalAttrs.version}-linux-x86_64.deb";
-      hash = "sha256-nTMNloSggZzqmHyudgGxxQePx3Uglepuay8v7wNakuE=";
+      hash = "sha256-v6Ad2oSV73aYlK1RTyvFOXSXMvIDIxLTev+G0JiFP2U=";
     };
 
     nativeBuildInputs = [

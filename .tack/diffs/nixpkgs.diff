@@ -1,75 +1,84 @@
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25070,6 +25070,11 @@
+     githubId = 14830;
+     keys = [ { fingerprint = "978C 4D08 058B A26E B97C  B518 2078 2DBC ACFA ACDA"; } ];
+   };
++  ramdoys = {
++    name = "ramdoys";
++    github = "ramdoys";
++    githubId = 110587216;
++  };
+   ramkromberg = {
+     email = "ramkromberg@mail.com";
+     github = "RamKromberg";
 diff --git a/pkgs/by-name/di/discord-phoenix/darwin.nix b/pkgs/by-name/di/discord-phoenix/darwin.nix
 new file mode 100644
 --- /dev/null
 +++ b/pkgs/by-name/di/discord-phoenix/darwin.nix
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,56 @@
 +{
 +  stdenvNoCC,
 +  brotli,
 +  makeBinaryWrapper,
 +  python3,
-+  pname,
-+  version,
-+  src,
-+  passthru,
-+  meta,
++  common,
 +  desktopName,
 +  wrapperArgs,
 +}:
 +
-+stdenvNoCC.mkDerivation {
-+  inherit
-+    pname
-+    version
-+    src
-+    passthru
-+    ;
-+  meta = meta // {
-+    mainDarwinApp = "${desktopName}.app";
-+  };
-+  strictDeps = true;
-+  nativeBuildInputs = [
-+    brotli
-+    makeBinaryWrapper
-+    python3
-+  ];
-+  dontUnpack = true;
-+  # Preserve the signatures on the application and its bundled frameworks
-+  dontFixup = true;
++stdenvNoCC.mkDerivation (
++  finalAttrs:
++  common
++  // {
++    meta = common.meta // {
++      mainDarwinApp = "${desktopName}.app";
++    };
++    strictDeps = true;
++    nativeBuildInputs = [
++      brotli
++      makeBinaryWrapper
++      python3
++    ];
++    dontUnpack = true;
++    # Preserve the signatures on the application and its bundled frameworks
++    dontFixup = true;
 +
-+  installPhase = ''
-+    runHook preInstall
++    installPhase = ''
++      runHook preInstall
 +
-+    app="$out/Applications/${desktopName}.app"
-+    mkdir -p "$app" "$out/bin"
-+    brotli -dc "$src" | tar -xf - -C "$app" --strip-components=2 --wildcards 'files/*.app/*'
++      app="$out/Applications/${finalAttrs.meta.mainDarwinApp}"
++      mkdir -p "$app" "$out/bin"
++      brotli -dc "$src" | tar -xf - -C "$app" --strip-components=2 --wildcards 'files/*.app/*'
 +
-+    # Direct launches need the executable and environment used by Launch Services
-+    executable=$(python3 - "$app/Contents/Info.plist" <<'PY'
-+    import plistlib
-+    import sys
++      # Direct launches need the executable and environment used by Launch Services
++      executable=$(python3 - "$app/Contents/Info.plist" <<'PY'
++      import plistlib
++      import sys
 +
-+    with open(sys.argv[1], "rb") as f:
-+        info = plistlib.load(f)
-+    print(info["CFBundleExecutable"])
-+    with open("wrapper-args", "wb") as f:
-+        for key, value in info.get("LSEnvironment", {}).items():
-+            f.write(b"--set-default\0" + key.encode() + b"\0" + value.encode() + b"\0")
-+    PY
-+    )
-+    test -x "$app/Contents/MacOS/$executable"
-+    mapfile -d "" -t args < wrapper-args
-+    makeBinaryWrapper "$app/Contents/MacOS/$executable" "$out/bin/${pname}" \
-+      "''${args[@]}" ${wrapperArgs}
++      with open(sys.argv[1], "rb") as f:
++          info = plistlib.load(f)
++      print(info["CFBundleExecutable"])
++      with open("wrapper-args", "wb") as f:
++          for key, value in info.get("LSEnvironment", {}).items():
++              f.write(b"--set-default\0" + key.encode() + b"\0" + value.encode() + b"\0")
++      PY
++      )
++      test -x "$app/Contents/MacOS/$executable"
++      mapfile -d "" -t args < wrapper-args
++      makeBinaryWrapper "$app/Contents/MacOS/$executable" "$out/bin/${finalAttrs.pname}" \
++        "''${args[@]}" ${wrapperArgs}
 +
-+    runHook postInstall
-+  '';
-+}
++      runHook postInstall
++    '';
++  }
++)
 diff --git a/pkgs/by-name/di/discord-phoenix/linux.nix b/pkgs/by-name/di/discord-phoenix/linux.nix
 new file mode 100644
 --- /dev/null
 +++ b/pkgs/by-name/di/discord-phoenix/linux.nix
-@@ -0,0 +1,246 @@
+@@ -0,0 +1,253 @@
 +{
 +  lib,
 +  stdenv,
@@ -84,11 +93,7 @@ new file mode 100644
 +  mesa,
 +  patchelf,
 +  runCommand,
-+  pname,
-+  version,
-+  src,
-+  passthru,
-+  meta,
++  common,
 +  desktopName,
 +  launcher,
 +  commandLineArgs,
@@ -99,6 +104,9 @@ new file mode 100644
 +let
 +  inherit (stdenv.hostPlatform) isAarch64;
 +  inherit (addDriverRunpath) driverLink;
++  inherit (common) pname;
++  isDefault = pname == "discord-phoenix";
++
 +  installPayload = ''
 +    mkdir -p "$app"
 +    brotli -dc "$src" | tar -xf - --strip-components=1 -C "$app" files
@@ -110,7 +118,7 @@ new file mode 100644
 +  '';
 +  appId = "com.discord.libdiscord";
 +  desktopItem = makeDesktopItem {
-+    name = if pname == "discord-phoenix" then appId else pname;
++    name = if isDefault then appId else pname;
 +    inherit desktopName;
 +    genericName = "Instant Messenger";
 +    exec = "${pname} %u";
@@ -126,7 +134,7 @@ new file mode 100644
 +    mkdir -p "$out/share"
 +    ln -s ${desktopItem}/share/applications "$out/share/applications"
 +    ${
-+      if pname == "discord-phoenix" then
++      if isDefault then
 +        ''
 +          ln -s "$app/share/doc" "$out/share/doc"
 +        ''
@@ -140,8 +148,11 @@ new file mode 100644
 +      ln -s "$app/share/icons" "$out/share/icons"
 +    ''}
 +  '';
++
 +  runtimeFor =
-+    p: with p; {
++    p:
++    with p;
++    let
 +      linked = [
 +        alsa-lib
 +        at-spi2-core
@@ -169,7 +180,8 @@ new file mode 100644
 +        curl.out
 +        fontconfig
 +        gdk-pixbuf
-+        # Phoenix opens libgstapp-1.0.so.0 by name during video playback
++        # Phoenix opens libgstva and libgstapp by name during video playback
++        gst_all_1.gst-plugins-bad
 +        gst_all_1.gst-plugins-base
 +        gst_all_1.gstreamer
 +        gtk3
@@ -185,30 +197,23 @@ new file mode 100644
 +        vulkan-loader
 +        wayland
 +      ];
-+      gioModules = [ glib-networking ];
-+      gstPlugins = with gst_all_1; [
-+        gst-libav
-+        gst-plugins-bad
-+        gst-plugins-good
++      plugins = [
++        glib-networking
++        gst_all_1.gst-libav
++        gst_all_1.gst-plugins-good
 +      ];
++    in
++    {
++      inherit dlopen;
++      libraries = linked ++ dlopen ++ plugins;
 +      tools = [
 +        pciutils
 +        xdg-utils
 +        zenity
 +      ];
 +    };
-+  common = {
-+    inherit
-+      pname
-+      version
-+      src
-+      passthru
-+      meta
-+      ;
-+  };
-+in
-+if useFHSEnv then
-+  buildFHSEnv (
++
++  fhs = buildFHSEnv (
 +    finalAttrs:
 +    let
 +      payload =
@@ -216,7 +221,7 @@ new file mode 100644
 +          {
 +            # Keep channel-specific allowUnfreePredicate rules effective
 +            inherit (finalAttrs) pname version src;
-+            meta = { inherit (meta) license platforms sourceProvenance; };
++            meta = { inherit (finalAttrs.meta) license platforms sourceProvenance; };
 +            nativeBuildInputs = [ brotli ];
 +          }
 +          ''
@@ -226,35 +231,49 @@ new file mode 100644
 +    in
 +    common
 +    // {
-+      passthru = passthru // {
++      passthru = common.passthru // {
 +        inherit payload;
++        tests.noFHSEnv = native;
 +      };
 +      runScript = lib.escapeShellArgs ([ "${payload}/bin/discord-phoenix" ] ++ commandLineArgs);
 +      profile = ''
++        # iana-time-zone reads only the first link, not buildFHSEnv's indirection
++        if [[ -L /.host-etc/localtime ]]; then
++          ln -sfn "$(readlink /.host-etc/localtime)" /etc/localtime
++        fi
++        export TZDIR=/usr/share/zoneinfo
 +        export GIO_EXTRA_MODULES=/usr/lib/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}
 +      '';
++      # Mount points under the read-only /usr for non-NixOS hosts
++      extraBuildCommands = ''
++        mkdir -p "$out/usr/share/fonts"
++        touch "$out/usr/lib64/os-release"
++      '';
++      extraBwrapArgs = [
++        "--ro-bind-try /etc/timezone /etc/timezone"
++        "--ro-bind-try /usr/share/fonts /usr/share/fonts"
++        "--ro-bind-try /usr/lib/os-release /usr/lib64/os-release"
++      ];
 +      targetPkgs =
 +        p:
 +        let
 +          runtime = runtimeFor p;
 +        in
-+        runtime.linked
-+        ++ runtime.dlopen
-+        ++ runtime.gioModules
-+        ++ runtime.gstPlugins
++        runtime.libraries
 +        ++ runtime.tools
-+        ++ [ p.mesa ];
++        ++ [
++          p.mesa
++          p.tzdata.out
++        ];
 +      extraInstallCommands = ''
 +        app=${payload}
 +        ${installDesktop}
 +      '';
 +    }
-+  )
-+else
-+  let
-+    runtime = runtimeFor pkgs;
-+  in
-+  stdenv.mkDerivation (
++  );
++
++  runtime = runtimeFor pkgs;
++  native = stdenv.mkDerivation (
 +    common
 +    // {
 +      strictDeps = true;
@@ -268,12 +287,7 @@ new file mode 100644
 +        patchelf
 +        wrapGAppsHook3
 +      ];
-+      buildInputs =
-+        runtime.linked
-+        ++ runtime.dlopen
-+        ++ runtime.gioModules
-+        ++ runtime.gstPlugins
-+        ++ [ stdenv.cc.cc.lib ];
++      buildInputs = runtime.libraries ++ [ stdenv.cc.cc.lib ];
 +      autoPatchelfFlags = [ "--preserve-origin" ];
 +      appendRunpaths = map (pkg: "${lib.getLib pkg}/lib") runtime.dlopen ++ [
 +        "${driverLink}/lib"
@@ -315,12 +329,14 @@ new file mode 100644
 +          --suffix PATH : ${lib.makeBinPath runtime.tools}
 +      '';
 +    }
-+  )
++  );
++in
++if useFHSEnv then fhs else native
 diff --git a/pkgs/by-name/di/discord-phoenix/package.nix b/pkgs/by-name/di/discord-phoenix/package.nix
 new file mode 100644
 --- /dev/null
 +++ b/pkgs/by-name/di/discord-phoenix/package.nix
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,85 @@
 +{
 +  lib,
 +  stdenvNoCC,
@@ -335,7 +351,9 @@ new file mode 100644
 +
 +let
 +  sources = lib.importJSON ./sources.json;
-+  inherit (stdenvNoCC.hostPlatform) system;
++  inherit (stdenvNoCC.hostPlatform) system isDarwin;
++
++  # Only the unqualified package falls back when stable is unavailable
 +  channels =
 +    if channel == null then
 +      [
@@ -344,62 +362,66 @@ new file mode 100644
 +      ]
 +    else
 +      [ channel ];
-+  channelSources = release: sources.${release} or { };
 +  selectedChannel = lib.findFirst (
-+    release: (channelSources release) ? ${system}
++    release: sources ? ${release}.${system}
 +  ) (builtins.head channels) channels;
 +  source =
-+    (channelSources selectedChannel).${system}
++    sources.${selectedChannel}.${system}
 +      or (throw "discord-phoenix: no ${selectedChannel} build for ${system}");
++
 +  channelName = if selectedChannel == "ptb" then "PTB" else lib.toSentenceCase selectedChannel;
 +  desktopName =
 +    if pname == "discord-phoenix" then "Discord Phoenix" else "Discord Phoenix ${channelName}";
-+  mkLinux =
-+    useFHSEnv:
-+    callPackage ./linux.nix (
-+      platformArgs
-+      // {
-+        inherit commandLineArgs useFHSEnv;
-+        launcher = "Discord${lib.optionalString (selectedChannel != "stable") channelName}";
-+      }
-+    );
-+  platformArgs = {
-+    inherit pname desktopName;
-+    wrapperArgs = lib.concatMapStringsSep " " (
-+      arg: "--add-flag ${lib.escapeShellArg arg}"
-+    ) commandLineArgs;
++
++  common = {
++    inherit pname;
 +    inherit (source) version;
 +    src = fetchurl {
 +      inherit (source) url hash;
 +      name = "discord-phoenix-${selectedChannel}-${source.version}-${system}.distro";
 +    };
-+    passthru =
-+      lib.optionalAttrs (channel == null) {
-+        updateScript = {
-+          command = ./update.sh;
-+          supportedFeatures = [ "commit" ];
-+        };
-+      }
-+      // lib.optionalAttrs stdenvNoCC.hostPlatform.isLinux {
-+        tests.noFHSEnv = mkLinux false;
++    passthru = lib.optionalAttrs (channel == null) {
++      updateScript = {
++        command = ./update.sh;
++        supportedFeatures = [ "commit" ];
 +      };
++    };
 +    meta = {
 +      description = "Discord's native desktop client (${selectedChannel} channel)";
 +      homepage = "https://discord.com/";
 +      license = lib.licenses.unfree;
 +      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+      maintainers = [ lib.maintainers._4evy ];
++      maintainers = with lib.maintainers; [
++        _4evy
++        olduser101
++        ramdoys
++        sophiebsw
++      ];
 +      platforms = lib.unique (
-+        lib.concatMap (release: builtins.attrNames (channelSources release)) channels
++        lib.concatMap (release: builtins.attrNames (sources.${release} or { })) channels
 +      );
 +      mainProgram = pname;
 +    };
 +  };
++
++  platformArgs = {
++    inherit common desktopName;
++    # --add-flags would split arguments containing whitespace on Darwin
++    wrapperArgs = lib.concatMapStringsSep " " (
++      arg: "--add-flag ${lib.escapeShellArg arg}"
++    ) commandLineArgs;
++  };
 +in
-+if stdenvNoCC.hostPlatform.isDarwin then
++if isDarwin then
 +  callPackage ./darwin.nix platformArgs
 +else
-+  mkLinux useFHSEnv
++  callPackage ./linux.nix (
++    platformArgs
++    // {
++      inherit commandLineArgs useFHSEnv;
++      launcher = "Discord${lib.optionalString (selectedChannel != "stable") channelName}";
++    }
++  )
 diff --git a/pkgs/by-name/di/discord-phoenix/sources.json b/pkgs/by-name/di/discord-phoenix/sources.json
 new file mode 100644
 --- /dev/null
@@ -408,21 +430,21 @@ new file mode 100644
 +{
 +  "canary": {
 +    "aarch64-darwin": {
-+      "version": "2.0.101555",
-+      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101555/full.distro",
-+      "hash": "sha256:a96dc5287ae4da71274b7bbc19e53aa851d527484139065a1a202f59536cec7b"
++      "version": "2.0.101828",
++      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101828/full.distro",
++      "hash": "sha256:4faf5bf4e931684cff75f666668fc2866db0680f3bd0dd1a2d05652b4c24dba4"
 +    },
 +    "x86_64-linux": {
-+      "version": "2.0.101555",
-+      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101555/full.distro",
-+      "hash": "sha256:0523be7ab4b6dff52259deceabefd381fffce783cb2c73e1cd500b190413a6c9"
++      "version": "2.0.101828",
++      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101828/full.distro",
++      "hash": "sha256:fae9f0feea4c700324d982a945ccdf2153e7eecebf9f464d3f68a51fb0a5e148"
 +    }
 +  },
 +  "development": {
 +    "aarch64-darwin": {
-+      "version": "2.0.101497",
-+      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101497/full.distro",
-+      "hash": "sha256:addda42c939ef0264ad267a50edc72b5c7d8d12498235ce586051df477fc4b53"
++      "version": "2.0.101686",
++      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101686/full.distro",
++      "hash": "sha256:23ef4f3912905b54fa8f7e7695d5f6524c942e22a6b7875997f586fd6b5a947c"
 +    },
 +    "aarch64-linux": {
 +      "version": "2.0.2",
@@ -430,9 +452,9 @@ new file mode 100644
 +      "hash": "sha256:86d0af33f9defaaae2e30450b5edc7518e26c1c74f3fedf28d051ff59846c403"
 +    },
 +    "x86_64-linux": {
-+      "version": "2.0.101497",
-+      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101497/full.distro",
-+      "hash": "sha256:121dc68dd1ce3b1106cf640c0fa1a60000a1eda8c76a69e55b255a59454deec4"
++      "version": "2.0.101686",
++      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101686/full.distro",
++      "hash": "sha256:253df6c909d67dcc0086a0ddc2b946dd1f8fbd455010093b89b55af6723a4e2c"
 +    }
 +  },
 +  "ptb": {
@@ -449,14 +471,14 @@ new file mode 100644
 +  },
 +  "stable": {
 +    "aarch64-darwin": {
-+      "version": "2.0.101321",
-+      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101321/full.distro",
-+      "hash": "sha256:ba983368bb65394683e5b7fcad5e15800ddbc1ef2a480c165199131518e33e93"
++      "version": "2.0.101652",
++      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101652/full.distro",
++      "hash": "sha256:d92a1b7876cbd16f6d8b67c143783d39511862d5490fb4c549039a0d363b8c97"
 +    },
 +    "x86_64-linux": {
-+      "version": "2.0.101321",
-+      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
-+      "hash": "sha256:50cbc79631bd1f426f01b775333c0c2d579aa4e565c227d8bbb5fe38c6128577"
++      "version": "2.0.101652",
++      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101652/full.distro",
++      "hash": "sha256:517779a5488151314e0a28b02376509be896c05ecbfe235fd062693bf91a64dd"
 +    }
 +  }
 +}
@@ -464,7 +486,7 @@ diff --git a/pkgs/by-name/di/discord-phoenix/update.sh b/pkgs/by-name/di/discord
 new file mode 100755
 --- /dev/null
 +++ b/pkgs/by-name/di/discord-phoenix/update.sh
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,95 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -i bash -p curl jq
 +# shellcheck shell=bash
@@ -519,8 +541,12 @@ new file mode 100755
 +        all(.[]; type == "number" and . >= 0 and . == floor)) | not
 +      then error("invalid host version") end
 +    | (.host_version | join(".")) as $version
-+    | if .url != "https://\($channel).dl2.discordapp.net/distro/phoenix/\($channel)/\($target)/\($version)/full.distro"
-+      then error("unexpected download URL: \(.url)") end
++    | "/distro/phoenix/\($channel)/\($target)/\($version)/full.distro" as $path
++    | "https://\($channel).dl2.discordapp.net\($path)" as $url
++    # Stable alternates between two CDNs for the same package
++    | if $channel == "stable" and .url == "https://dl.discordapp.net\($path)"
++      then .url = $url
++      elif .url != $url then error("unexpected download URL: \(.url)") end
 +    | if .package_sha256 | test("\\A[0-9a-f]{64}\\z") | not
 +      then error("invalid package hash") end
 +    | {($channel): {($system): {version: $version, url, hash: ("sha256:" + .package_sha256)}}}' \

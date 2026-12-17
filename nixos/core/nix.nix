@@ -25,6 +25,7 @@
         "https://cache.manic.systems"
         "https://cache.lantian.pub/lantian"
         "https://noctalia.cachix.org"
+        "https://deepzs2.cachix.org"
       ];
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
@@ -34,6 +35,7 @@
         "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
         "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        "deepzs2.cachix.org-1:NaYP6Hr80zyEq00x+pm9W4KvdCr6IAy9W/3SGrvQQGg="
       ];
     };
   };
@@ -43,7 +45,5 @@
   services.flatpak.enable = true;
 
   # Tack pinning system
-  disabledModules = ["programs/tack.nix"];
-  imports = [inputs.tack.nixosModules.default];
   programs.tack.enable = true;
 }
