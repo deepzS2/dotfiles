@@ -7,6 +7,7 @@ codeberg = "git+https://codeberg.org/{path}"
 
 [all_follow]
 nixpkgs = "nixpkgs"
+systems = "systems"
 
 [groups.core]
 [groups.desktop]
@@ -66,6 +67,11 @@ group = "desktop"
 [inputs.sheez]
 url = "gh:deepzS2/sheez"
 group = "desktop"
+
+[inputs.systems]
+url = "gh:nix-systems/default-linux"
+type = "fetch"
+frozen = "31732fcf5e8fea42e59c2488ad31a0e651500f68"
 
 [inputs.workmux]
 url = "gh:raine/workmux"

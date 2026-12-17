@@ -15,6 +15,7 @@
     "nvimz": "git+https://codeberg.org/deepzS2/nvimz",
     "pipewire-screenaudio": "github:IceDBorn/pipewire-screenaudio",
     "sheez": "github:deepzS2/sheez",
+    "systems": "github:nix-systems/default-linux",
     "workmux": "github:raine/workmux"
   },
   "adios-flake": {
@@ -74,9 +75,9 @@
     "type": "github",
     "owner": "mangowm",
     "repo": "mango",
-    "rev": "da3e718d141c842e7f295767c28c11fd3c665901",
-    "narHash": "sha256-k+YTH+pkyVUI6kQ8nMxC1yJVGDgKsntwW9pxCOJqwUo=",
-    "lastModified": 1797477629,
+    "rev": "4db4d714e1cdf0f6e1dbe5852b7ce045c9fceb9d",
+    "narHash": "sha256-65iNidFjwpyxrh/kAY8yjySWYyVX55TDijlL27MXCCc=",
+    "lastModified": 1797504071,
     "public": true
   },
   "matugen": {
@@ -162,6 +163,19 @@
     "rev": "8e9927c13d2bc353d65cc9ac03aee28beef518a9",
     "narHash": "sha256-jDUGcPwB3AJqpAyEwTUsRVUmUQUQyf35LzzXZCfW75Q=",
     "lastModified": 1795757327,
+    "public": true
+  },
+  "systems": {
+    "type": "github",
+    "owner": "nix-systems",
+    "repo": "default-linux",
+    "rev": "31732fcf5e8fea42e59c2488ad31a0e651500f68",
+    "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
+    "lastModified": 1689347949,
+    "archive": {
+      "hash": "sha256-Wp2p9mHophHVvbzP3Vxe55fa3c1jBw+hsrjqxvcTox4=",
+      "outHash": "sha256-G9cR69r4XsPLAwYMq6sJyo6NrtcGkyTd3jprybArD+A="
+    },
     "public": true
   },
   "workmux": {
