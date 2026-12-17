@@ -30,12 +30,15 @@ in {
 
   systemd.services = {
     emacs = {
+      enableDefaultPath = false;
+
       wantedBy = ["graphical-session.target"];
-      after = [
-        "graphical-session.target"
-        "network.target"
-      ];
+      partOf = ["graphical-session.target"];
+
+      after = ["network.target"];
+
       description = "Emacs: the extensible, self-documenting text editor";
+
       serviceConfig = {
         Type = "notify";
         ExecStart = "${emacsPkg}/bin/emacs --fg-daemon";
