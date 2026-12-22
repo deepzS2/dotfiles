@@ -31,9 +31,9 @@
     "type": "git",
     "url": "https://codeberg.org/deepzS2/demacz",
     "ref": "HEAD",
-    "rev": "50ab89eb048e6ba424372a00a9fe5d1d686ebf61",
-    "narHash": "sha256-L1UGT7Z0kUcejnJsJSCcWcna2QPBKYyn0M9DVR/xGHs=",
-    "lastModified": 1797561711
+    "rev": "bcdded1d5edd045bb33e894ae3836a248a4b299c",
+    "narHash": "sha256-y6gm0TqOF8JEufvDNMPZVlNY8elQcs+6aXAGgCSXyaE=",
+    "lastModified": 1797907003
   },
   "hjem": {
     "type": "github",
@@ -120,32 +120,32 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
-    "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
-    "lastModified": 1797333387,
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
     "patched": {
-      "path": "/nix/store/2n6ap97d3d8ksbpw248j4z60l5h9fbak-source",
-      "narHash": "sha256-rWyDiY1eyYzF8N1TvtE1+UGabu8Qg7Qeg+aRUSkAX1Q=",
-      "lastModified": 1797333387,
+      "path": "/nix/store/xm9xxqa6bx4w21ljqpb5f8bfcvjminkl-source",
+      "narHash": "sha256-vAaqO/gcm2vaGpMF4BOPYc5hmgFwtYvtYDJCi5e2xOc=",
+      "lastModified": 1797460341,
       "patches": [
         {
           "source": "https://github.com/NixOS/nixpkgs/pull/600743",
           "url": "https://github.com/NixOS/nixpkgs/pull/600743",
           "file": "patches/nixpkgs/pr-600743.patch",
-          "sha256": "fa1f422d1aa996070a98854d18e73f31a2b409aa0eac79146ce35a43a0c8b5ea",
-          "head": "a7fd80ac28d776cc74469099e218c4595cc6b0da"
+          "sha256": "2e21c1492a727b6d57e1ce397dbde19dca58bf989ff3a826156b12f14799ee0a",
+          "head": "dba26c616c812554497f4491104157cf53fcd6fb"
         }
       ],
-      "diff": "1388504e33e28c866c513b2866c4015f9ccefc3f4a0b581f40357e9b67cc9e28"
+      "diff": "887a27a401022c3ed31264b47f2cf81a6d56baedb3c2268c3c5096dff60c3855"
     }
   },
   "nvimz": {
     "type": "git",
     "url": "https://codeberg.org/deepzS2/nvimz",
     "ref": "HEAD",
-    "rev": "7dae8ddb54d93b49cec85424e87b5f0cd671da86",
-    "narHash": "sha256-OgGIjEfc+7yqH+UoZC/pHpU8rZWfLGHPbs44MmPQ0lk=",
-    "lastModified": 1797480980
+    "rev": "a42f2f9eacbcb340721b85255fa37099310a2951",
+    "narHash": "sha256-1uYjIQFaryv8iafHH7YCqeqwCv4TJCfQQFq+a9rC8T0=",
+    "lastModified": 1797603609
   },
   "pipewire-screenaudio": {
     "type": "github",
