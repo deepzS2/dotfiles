@@ -4,8 +4,6 @@
 
 My NixOS config, orchestrated by [adios-flake](https://github.com/Mic92/adios-flake) with plain NixOS and [hjem](https://github.com/feel-co/hjem) modules.
 
-> **Note**: This is my development environment, not my primary system.
-
 ## Highlights
 
 - **Declarative**: NixOS and user configs via [hjem](https://github.com/feel-co/hjem)
