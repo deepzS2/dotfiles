@@ -12,7 +12,6 @@ exec_bg awww-daemon
 exec_bg sheez
 
 # programs
-exec_bg obs --minimize-to-tray --startreplaybuffer
 exec_bg pcloud
 exec_bg vesktop --ozone-platform=wayland
 exec_bg keepassxc --minimized

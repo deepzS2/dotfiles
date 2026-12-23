@@ -64,6 +64,12 @@ in {
       text = builtins.readFile ./wallpaper-switcher.sh;
     })
 
+    # GSR organizer
+    (writeShellApplication {
+      name = "gsr-organizer";
+      text = builtins.readFile ./gsr-organizer.sh;
+    })
+
     # Setup initialization
     (writeShellApplication {
       name = "initialize_setup";

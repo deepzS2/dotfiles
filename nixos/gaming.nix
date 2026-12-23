@@ -24,17 +24,14 @@ in {
   programs.steam = {
     enable = true;
     package = pkgs.steam.override {
-      extraEnv = {
-        OBS_VKCAPTURE = true;
-        PULSE_SINK = "gaming";
-      };
+      extraEnv.PULSE_SINK = "gaming";
     };
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     gamescopeSession.enable = true; # Microcompositor for performance and improve visuals (HDR, Stretched Res, Upscaling, etc.)
   };
 
-  services.pipewire.extraConfig.pipewire."91-obs-routing" = {
+  services.pipewire.extraConfig.pipewire."91-games-routing" = {
     "context.modules" = [
       (mkSink "gaming" "Gaming")
     ];

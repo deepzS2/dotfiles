@@ -10,7 +10,7 @@
     ../../nixos/gaming.nix
     ../../nixos/localsend.nix
     ../../nixos/portal.nix
-    ../../nixos/obs.nix
+    ../../nixos/recorder.nix
   ];
 
   network.hostName = "omi";

@@ -8,7 +8,7 @@
     ../../nixos/virtualisation.nix
     ../../nixos/gaming.nix
     ../../nixos/nh.nix
-    ../../nixos/obs.nix
+    ../../nixos/recorder.nix
     ../../nixos/localsend.nix
   ];
 
