@@ -10,6 +10,7 @@ exec_bg wl-paste -t text --watch cliphist store
 # programs
 exec_bg discord-phoenix
 exec_bg keepassxc --minimized
+exec_bg gsr-ui launch-daemon
 
 sleep 1
 

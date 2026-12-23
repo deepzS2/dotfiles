@@ -8,6 +8,7 @@
   system = pkgs.stdenv.hostPlatform.system;
 in {
   packages = [
+    pkgs.gpu-screen-recorder-ui
     pkgs.wl-clipboard
     pkgs.cliphist
     pkgs.gnupg
