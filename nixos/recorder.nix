@@ -15,7 +15,7 @@
   systemd.services.gpu-screen-recorder-ui = {
     description = "GPU Screen Recorder UI";
 
-    after = ["graphical-session-pre.target"];
+    after = ["graphical-session.target"];
     partOf = ["graphical-session.target"];
     wantedBy = ["graphical-session.target"];
 

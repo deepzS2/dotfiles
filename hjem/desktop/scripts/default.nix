@@ -8,9 +8,7 @@
   system = pkgs.stdenv.hostPlatform.system;
 in {
   packages = [
-    inputs.sheez.packages.${system}.default
     pkgs.wl-clipboard
-    pkgs.wl-clip-persist
     pkgs.cliphist
     pkgs.gnupg
     pkgs.pinentry-qt

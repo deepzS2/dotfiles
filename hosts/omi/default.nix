@@ -59,8 +59,11 @@
       ../../hjem/dev/javascript.nix
       ../../hjem/dev/rust.nix
 
+      ../../hjem/services/clipboard.nix
+      ../../hjem/services/desktop-shell.nix
       ../../hjem/services/drive.nix
       ../../hjem/services/syncthing.nix
+      ../../hjem/services/wallpaper.nix
     ];
 
     idle = {
