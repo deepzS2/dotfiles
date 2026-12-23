@@ -41,6 +41,6 @@ in {
   };
 
   environment.systemPackages = builtins.attrValues {
-    inherit (pkgs) mangohud protonup-qt lutris bottles heroic prismlauncher epic-games-launcher;
+    inherit (pkgs) mangohud protonplus lutris bottles heroic prismlauncher epic-games-launcher;
   };
 }
