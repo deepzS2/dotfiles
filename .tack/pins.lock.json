@@ -1,7 +1,7 @@
 {
   "$declared": {
     "adios-flake": "github:Mic92/adios-flake",
-    "demacz": "git+https://codeberg.org/deepzS2/demacz",
+    "demacz": "https://codeberg.org/deepzS2/demacz/archive/main.tar.gz",
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
     "llm-agents": "github:numtide/llm-agents.nix",
@@ -12,7 +12,7 @@
     "niri-scratchpad": "github:gvolpe/niri-scratchpad",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
-    "nvimz": "git+https://codeberg.org/deepzS2/nvimz",
+    "nvimz": "https://codeberg.org/deepzS2/nvimz/archive/main.tar.gz",
     "pipewire-screenaudio": "github:IceDBorn/pipewire-screenaudio",
     "sheez": "github:deepzS2/sheez",
     "systems": "github:nix-systems/default-linux",
@@ -28,12 +28,10 @@
     "public": true
   },
   "demacz": {
-    "type": "git",
-    "url": "https://codeberg.org/deepzS2/demacz",
-    "ref": "HEAD",
-    "rev": "bcdded1d5edd045bb33e894ae3836a248a4b299c",
-    "narHash": "sha256-y6gm0TqOF8JEufvDNMPZVlNY8elQcs+6aXAGgCSXyaE=",
-    "lastModified": 1797907003
+    "type": "tarball",
+    "url": "https://codeberg.org/api/v1/repos/deepzS2/demacz/archive/9b781ef1f23043134ba103298c2490ca4b9fbeafdf96b090ed1808f0c4f65016.tar.gz?rev=9b781ef1f23043134ba103298c2490ca4b9fbeafdf96b090ed1808f0c4f65016",
+    "narHash": "sha256-1i0yuufPHNSxwKzKtOwj6FSQhKztw7fSh8WDl8CxDZU=",
+    "lastModified": 1798126625
   },
   "hjem": {
     "type": "github",
@@ -140,12 +138,10 @@
     }
   },
   "nvimz": {
-    "type": "git",
-    "url": "https://codeberg.org/deepzS2/nvimz",
-    "ref": "HEAD",
-    "rev": "a42f2f9eacbcb340721b85255fa37099310a2951",
-    "narHash": "sha256-1uYjIQFaryv8iafHH7YCqeqwCv4TJCfQQFq+a9rC8T0=",
-    "lastModified": 1797603609
+    "type": "tarball",
+    "url": "https://codeberg.org/api/v1/repos/deepzS2/nvimz/archive/feae8acb8f60270bc54f393c38c091f1512254493e7002c0390dabe5fd5201b0.tar.gz?rev=feae8acb8f60270bc54f393c38c091f1512254493e7002c0390dabe5fd5201b0",
+    "narHash": "sha256-2qpc2BOD2CGaeBPSA26lg8tN2OBgXCd0HpN09JfdPRU=",
+    "lastModified": 1798126625
   },
   "pipewire-screenaudio": {
     "type": "github",

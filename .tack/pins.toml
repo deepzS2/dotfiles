@@ -3,7 +3,7 @@ type = "flake"
 
 [shorturls]
 gh = "github:{path}"
-codeberg = "git+https://codeberg.org/{path}"
+codeberg = "https://codeberg.org/{path}/archive/main.tar.gz"
 
 [all_follow]
 nixpkgs = "nixpkgs"
