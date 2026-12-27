@@ -1,18 +1,19 @@
 {
   "$declared": {
     "adios-flake": "github:Mic92/adios-flake",
-    "demacz": "https://codeberg.org/deepzS2/demacz/archive/main.tar.gz",
+    "demacz": "https://tangled.org/deepzz.dev/emacs/archive/main.tar.gz",
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
     "llm-agents": "github:numtide/llm-agents.nix",
     "luciole": "github:noctalia-dev/luciole",
     "mangowm": "github:mangowm/mango",
     "matugen": "github:InioX/Matugen",
+    "mini-pi": "https://tangled.org/deepzz.dev/mini.pi/archive/main.tar.gz",
     "niri": "github:sodiboo/niri-flake",
     "niri-scratchpad": "github:gvolpe/niri-scratchpad",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
-    "nvimz": "https://codeberg.org/deepzS2/nvimz/archive/main.tar.gz",
+    "nvimz": "https://tangled.org/deepzz.dev/neovim/archive/main.tar.gz",
     "pipewire-screenaudio": "github:IceDBorn/pipewire-screenaudio",
     "rmpc": "github:mierak/rmpc",
     "sheez": "github:deepzS2/sheez",
@@ -30,9 +31,9 @@
   },
   "demacz": {
     "type": "tarball",
-    "url": "https://codeberg.org/api/v1/repos/deepzS2/demacz/archive/fa772e23ba2b446c1cd496a41598ad21d394ab1b3f9dce77bfb6f986959b6e7e.tar.gz?rev=fa772e23ba2b446c1cd496a41598ad21d394ab1b3f9dce77bfb6f986959b6e7e",
-    "narHash": "sha256-kZYDa4deFQ75jxWPcpVFhgfpe+lRwnbbG2PFZUOd5ZU=",
-    "lastModified": 1798377367
+    "url": "https://tangled.org/did:plc:6u26ysat3mmk5nb66wknzbuh/archive/18875855305755821dd6890e3ed5d60ed0e580b648d4f245f580b7924ad766e7.tar.gz?prefix=emacs-main",
+    "narHash": "sha256-W5+JbHPgqUz6o96mx27Mj/E6WeHWag0eCTaww0BhMtY=",
+    "lastModified": 0
   },
   "hjem": {
     "type": "github",
@@ -88,6 +89,12 @@
     "lastModified": 1795122966,
     "public": true
   },
+  "mini-pi": {
+    "type": "tarball",
+    "url": "https://tangled.org/did:plc:4ksesiobylgx7qtio5rl76ha/archive/68a2f242347ad1d04b10d9e134c4b0cf667af0db6234050d951ccb5f01b0cffd.tar.gz?prefix=mini.pi-main",
+    "narHash": "sha256-kd+FR5c28AcwDySOjQOT5qxH7KeauJmW80yG/b5C3EQ=",
+    "lastModified": 0
+  },
   "niri": {
     "type": "github",
     "owner": "sodiboo",
@@ -140,9 +147,9 @@
   },
   "nvimz": {
     "type": "tarball",
-    "url": "https://codeberg.org/api/v1/repos/deepzS2/nvimz/archive/feae8acb8f60270bc54f393c38c091f1512254493e7002c0390dabe5fd5201b0.tar.gz?rev=feae8acb8f60270bc54f393c38c091f1512254493e7002c0390dabe5fd5201b0",
+    "url": "https://tangled.org/did:plc:wirj5ke6csp4dloptnc6yeet/archive/feae8acb8f60270bc54f393c38c091f1512254493e7002c0390dabe5fd5201b0.tar.gz?prefix=neovim-main",
     "narHash": "sha256-2qpc2BOD2CGaeBPSA26lg8tN2OBgXCd0HpN09JfdPRU=",
-    "lastModified": 1798126625
+    "lastModified": 0
   },
   "pipewire-screenaudio": {
     "type": "github",

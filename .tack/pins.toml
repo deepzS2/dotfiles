@@ -3,7 +3,7 @@ type = "flake"
 
 [shorturls]
 gh = "github:{path}"
-codeberg = "https://codeberg.org/{path}/archive/main.tar.gz"
+tangled = "https://tangled.org/{path}/archive/main.tar.gz"
 
 [all_follow]
 nixpkgs = "nixpkgs"
@@ -18,7 +18,7 @@ systems = "systems"
 url = "gh:Mic92/adios-flake"
 
 [inputs.demacz]
-url = "codeberg:deepzS2/demacz"
+url = "tangled:deepzz.dev/emacs"
 group = "tools"
 
 [inputs.hjem]
@@ -37,6 +37,10 @@ group = "desktop"
 [inputs.matugen]
 url = "gh:InioX/Matugen"
 group = "desktop"
+
+[inputs.mini-pi]
+url = "tangled:deepzz.dev/mini.pi"
+group = "tools"
 
 [inputs.niri]
 url = "gh:sodiboo/niri-flake"
@@ -57,7 +61,7 @@ url = "gh:nixos/nixpkgs/nixos-unstable"
 patches = ["https://github.com/NixOS/nixpkgs/pull/600743"]
 
 [inputs.nvimz]
-url = "codeberg:deepzS2/nvimz"
+url = "tangled:deepzz.dev/neovim"
 group = "tools"
 
 [inputs.pipewire-screenaudio]
