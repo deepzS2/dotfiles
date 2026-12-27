@@ -30,9 +30,9 @@
   },
   "demacz": {
     "type": "tarball",
-    "url": "https://codeberg.org/api/v1/repos/deepzS2/demacz/archive/9b781ef1f23043134ba103298c2490ca4b9fbeafdf96b090ed1808f0c4f65016.tar.gz?rev=9b781ef1f23043134ba103298c2490ca4b9fbeafdf96b090ed1808f0c4f65016",
-    "narHash": "sha256-1i0yuufPHNSxwKzKtOwj6FSQhKztw7fSh8WDl8CxDZU=",
-    "lastModified": 1798126625
+    "url": "https://codeberg.org/api/v1/repos/deepzS2/demacz/archive/fa772e23ba2b446c1cd496a41598ad21d394ab1b3f9dce77bfb6f986959b6e7e.tar.gz?rev=fa772e23ba2b446c1cd496a41598ad21d394ab1b3f9dce77bfb6f986959b6e7e",
+    "narHash": "sha256-kZYDa4deFQ75jxWPcpVFhgfpe+lRwnbbG2PFZUOd5ZU=",
+    "lastModified": 1798377367
   },
   "hjem": {
     "type": "github",
