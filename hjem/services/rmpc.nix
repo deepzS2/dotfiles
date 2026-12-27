@@ -28,7 +28,11 @@ in {
     '';
 
     "rmpcd/init.lua".text = ''
-      rmpcd.install({ url = "https://github.com/rmpc-org/rmpcd-notify.git" })
+      local notify = rmpcd.install({ url = "https://github.com/rmpc-org/rmpcd-notify.git" })
+
+      notify:setup({
+        enabled = true,
+      })
 
       return {
         address = "${address}",
@@ -90,6 +94,8 @@ in {
 
   systemd.services.rmpcd = {
     description = "RMPC Companion Daemon";
+
+    path = [pkgs.git];
 
     requires = ["mpd.socket"];
     after = ["mpd.socket"];
