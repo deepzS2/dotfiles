@@ -53,12 +53,6 @@
       ../../hjem/programs/video-player.nix
       ../../hjem/programs/vscode.nix
 
-      ../../hjem/dev/common.nix
-      ../../hjem/dev/elixir.nix
-      ../../hjem/dev/go.nix
-      ../../hjem/dev/javascript.nix
-      ../../hjem/dev/rust.nix
-
       ../../hjem/services/clipboard.nix
       ../../hjem/services/desktop-shell.nix
       ../../hjem/services/drive.nix

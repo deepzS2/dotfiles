@@ -26,6 +26,7 @@ in {
     pkgs.nushell
     pkgs.microfetch
     pkgs.ouch
+    pkgs.tokei
   ];
 
   xdg.config.files = {
