@@ -62,6 +62,9 @@
       ../../hjem/services/clipboard.nix
       ../../hjem/services/desktop-shell.nix
       ../../hjem/services/drive.nix
+      ../../hjem/services/mpd.nix
+      ../../hjem/services/mpris.nix
+      ../../hjem/services/rmpc.nix
       ../../hjem/services/syncthing.nix
       ../../hjem/services/wallpaper.nix
     ];

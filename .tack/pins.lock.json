@@ -14,6 +14,7 @@
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "nvimz": "https://codeberg.org/deepzS2/nvimz/archive/main.tar.gz",
     "pipewire-screenaudio": "github:IceDBorn/pipewire-screenaudio",
+    "rmpc": "github:mierak/rmpc",
     "sheez": "github:deepzS2/sheez",
     "systems": "github:nix-systems/default-linux",
     "workmux": "github:raine/workmux"
@@ -150,6 +151,15 @@
     "rev": "455390dcb732322ba1a52f744424c4ea81b47f88",
     "narHash": "sha256-uogVJWnhKqC0Y2ZKReJPR3UTCnPUmbgvu6qmRNZbwik=",
     "lastModified": 1786317502,
+    "public": true
+  },
+  "rmpc": {
+    "type": "github",
+    "owner": "mierak",
+    "repo": "rmpc",
+    "rev": "48c1a6b583f9585f38da12924e9c523f3bf776a7",
+    "narHash": "sha256-e1aNRrkIJprnQ/N5qusseU6b8I59kJX6O0UOz78fgZI=",
+    "lastModified": 1797007922,
     "public": true
   },
   "sheez": {

@@ -82,3 +82,7 @@ url = "gh:nix-community/lanzaboote"
 
 [inputs.luciole]
 url = "gh:noctalia-dev/luciole"
+
+[inputs.rmpc]
+url = "gh:mierak/rmpc"
+group = "desktop"
