@@ -10,6 +10,7 @@
     "mangowm": "github:mangowm/mango",
     "matugen": "github:InioX/Matugen",
     "mini-pi": "https://tangled.org/deepzz.dev/mini.pi/archive/main.tar.gz",
+    "ncro": "github:manic-systems/ncro",
     "niri": "github:sodiboo/niri-flake",
     "niri-scratchpad": "github:gvolpe/niri-scratchpad",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
@@ -104,6 +105,15 @@
     "url": "https://tangled.org/did:plc:4ksesiobylgx7qtio5rl76ha/archive/68a2f242347ad1d04b10d9e134c4b0cf667af0db6234050d951ccb5f01b0cffd.tar.gz?prefix=mini.pi-main",
     "narHash": "sha256-kd+FR5c28AcwDySOjQOT5qxH7KeauJmW80yG/b5C3EQ=",
     "lastModified": 0
+  },
+  "ncro": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "ncro",
+    "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
+    "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
+    "lastModified": 1798161819,
+    "public": true
   },
   "niri": {
     "type": "github",

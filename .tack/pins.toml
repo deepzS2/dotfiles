@@ -93,3 +93,7 @@ url = "gh:noctalia-dev/luciole"
 [inputs.rmpc]
 url = "gh:mierak/rmpc"
 group = "desktop"
+
+[inputs.ncro]
+url = "gh:manic-systems/ncro"
+group = "core"
