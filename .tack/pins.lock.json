@@ -126,24 +126,10 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-    "lastModified": 1797460341,
-    "patched": {
-      "path": "/nix/store/xm9xxqa6bx4w21ljqpb5f8bfcvjminkl-source",
-      "narHash": "sha256-vAaqO/gcm2vaGpMF4BOPYc5hmgFwtYvtYDJCi5e2xOc=",
-      "lastModified": 1797460341,
-      "patches": [
-        {
-          "source": "https://github.com/NixOS/nixpkgs/pull/600743",
-          "url": "https://github.com/NixOS/nixpkgs/pull/600743",
-          "file": "patches/nixpkgs/pr-600743.patch",
-          "sha256": "2e21c1492a727b6d57e1ce397dbde19dca58bf989ff3a826156b12f14799ee0a",
-          "head": "dba26c616c812554497f4491104157cf53fcd6fb"
-        }
-      ],
-      "diff": "887a27a401022c3ed31264b47f2cf81a6d56baedb3c2268c3c5096dff60c3855"
-    }
+    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+    "lastModified": 1798465808,
+    "public": true
   },
   "nvimz": {
     "type": "tarball",

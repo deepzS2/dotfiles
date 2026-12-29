@@ -4,7 +4,6 @@ gui:
       - green
       - bold
   nerdFontsVersion: "3"
-
 git:
   diffRenderers:
     - name: "delta"
@@ -12,12 +11,10 @@ git:
       command: delta --dark --paging=never
   commit:
     signOff: false
-
 keybinding:
   universal:
-    quit: 'q'
+    quit: ['q', <ctrl+c>]
     return: '<esc>'
-
 customCommands:
   - key: 'n'
     context: 'localBranches'
