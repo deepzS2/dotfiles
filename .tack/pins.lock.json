@@ -1,6 +1,7 @@
 {
   "$declared": {
     "adios-flake": "github:Mic92/adios-flake",
+    "aeri": "github:grapedjuice/aeri",
     "demacz": "https://tangled.org/deepzz.dev/emacs/archive/main.tar.gz",
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
@@ -27,6 +28,15 @@
     "rev": "8617ee1c4dd5bfad7a3ea5a3aec7cb0dbd82551d",
     "narHash": "sha256-tPaJU3F4mshoSnp2x5ArlepBNBFniNNOugT7mWIIz5g=",
     "lastModified": 1793308264,
+    "public": true
+  },
+  "aeri": {
+    "type": "github",
+    "owner": "grapedjuice",
+    "repo": "aeri",
+    "rev": "1b22709ae4ff9a067193a2ffa02a49fe0cb0f6e8",
+    "narHash": "sha256-xgCTTfS0VhSdvA8OXhP4Y2qa3yV1AWn+IxkmjvMzbxE=",
+    "lastModified": 1798576101,
     "public": true
   },
   "demacz": {

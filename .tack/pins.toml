@@ -17,6 +17,10 @@ systems = "systems"
 [inputs.adios-flake]
 url = "gh:Mic92/adios-flake"
 
+[inputs.aeri]
+url = "gh:grapedjuice/aeri"
+group = "desktop"
+
 [inputs.demacz]
 url = "tangled:deepzz.dev/emacs"
 group = "tools"
