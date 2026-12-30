@@ -42,7 +42,7 @@
   },
   "demacz": {
     "type": "tarball",
-    "url": "https://tangled.org/did:plc:6u26ysat3mmk5nb66wknzbuh/archive/18875855305755821dd6890e3ed5d60ed0e580b648d4f245f580b7924ad766e7.tar.gz?prefix=emacs-main",
+    "url": "https://tangled.org/did:plc:7vjkzzezp72fcw5yrprvjihv/archive/4de8ef2669d2d9bb2d136baf2787655609210772.tar.gz?prefix=emacs-main",
     "narHash": "sha256-W5+JbHPgqUz6o96mx27Mj/E6WeHWag0eCTaww0BhMtY=",
     "lastModified": 0
   },
@@ -102,7 +102,7 @@
   },
   "mini-pi": {
     "type": "tarball",
-    "url": "https://tangled.org/did:plc:4ksesiobylgx7qtio5rl76ha/archive/68a2f242347ad1d04b10d9e134c4b0cf667af0db6234050d951ccb5f01b0cffd.tar.gz?prefix=mini.pi-main",
+    "url": "https://tangled.org/did:plc:vpe5get7h2ioftegh6lpisjy/archive/21c419ec8d895b9fd008a97a7034f014cdb280c9.tar.gz?prefix=mini.pi-main",
     "narHash": "sha256-kd+FR5c28AcwDySOjQOT5qxH7KeauJmW80yG/b5C3EQ=",
     "lastModified": 0
   },
@@ -153,7 +153,7 @@
   },
   "nvimz": {
     "type": "tarball",
-    "url": "https://tangled.org/did:plc:wirj5ke6csp4dloptnc6yeet/archive/feae8acb8f60270bc54f393c38c091f1512254493e7002c0390dabe5fd5201b0.tar.gz?prefix=neovim-main",
+    "url": "https://tangled.org/did:plc:st6d23xjc2prbp2xk2cayurb/archive/5b75aaf3f289d5e568ebe1325e918ec9385f8825.tar.gz?prefix=neovim-main",
     "narHash": "sha256-2qpc2BOD2CGaeBPSA26lg8tN2OBgXCd0HpN09JfdPRU=",
     "lastModified": 0
   },
