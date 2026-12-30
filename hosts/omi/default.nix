@@ -22,10 +22,16 @@
   };
 
   hardware.logitech.wireless.enable = true;
-  services.ratbagd.enable = true;
   programs.solaar.enable = true;
-  services.udev.packages = [pkgs.headsetcontrol];
-  environment.systemPackages = [pkgs.piper pkgs.headsetcontrol pkgs.easyeffects];
+
+  services = {
+    ratbagd.enable = true;
+    upower.enable = true;
+
+    udev.packages = [pkgs.headsetcontrol];
+  };
+
+  environment.systemPackages = [pkgs.piper pkgs.headsetcontrol pkgs.easyeffects pkgs.libratbag];
 
   hjem.users.deepz = {
     imports = [
