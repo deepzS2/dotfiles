@@ -27,6 +27,8 @@ in {
       ConditionEnvironment = "WAYLAND_DISPLAY";
     };
 
+    path = lib.mkBefore ["/run/wrappers"];
+
     serviceConfig = {
       Type = "simple";
       ExecStart = lib.getExe pcloud;
