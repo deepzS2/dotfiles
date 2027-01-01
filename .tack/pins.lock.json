@@ -19,8 +19,7 @@
     "pipewire-screenaudio": "github:IceDBorn/pipewire-screenaudio",
     "rmpc": "github:mierak/rmpc",
     "sheez": "github:deepzS2/sheez",
-    "systems": "github:nix-systems/default-linux",
-    "workmux": "github:raine/workmux"
+    "systems": "github:nix-systems/default-linux"
   },
   "adios-flake": {
     "type": "github",
@@ -195,15 +194,6 @@
       "hash": "sha256-Wp2p9mHophHVvbzP3Vxe55fa3c1jBw+hsrjqxvcTox4=",
       "outHash": "sha256-G9cR69r4XsPLAwYMq6sJyo6NrtcGkyTd3jprybArD+A="
     },
-    "public": true
-  },
-  "workmux": {
-    "type": "github",
-    "owner": "raine",
-    "repo": "workmux",
-    "rev": "d4689406875ec322f78a913952d84022c5a417ab",
-    "narHash": "sha256-VRNffmXla8YFcIq2plCT6P1n8kKnqHt1EnsS4HoBPgY=",
-    "lastModified": 1797413172,
     "public": true
   }
 }

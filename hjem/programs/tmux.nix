@@ -8,9 +8,7 @@
   plugins = [pkgs.tmuxPlugins.vim-tmux-navigator pkgs.tmuxPlugins.tmux-thumbs];
 in {
   packages = [
-    (inputs.workmux.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
-      doCheck = false; # disable running tests, only build
-    })
+    (inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.workmux)
     self.packages.${pkgs.stdenv.hostPlatform.system}.tmux-sessionizer
     pkgs.tmux
     pkgs.smug
