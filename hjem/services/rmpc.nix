@@ -8,7 +8,7 @@
   cacheDirectory = "${config.xdg.cache.directory}/rmpc";
   socket = "mpd/socket";
   address = "/run/user/1000/${socket}";
-  rmpcd = inputs.rmpc.packages.${pkgs.stdenv.hostPlatform.system}.rmpcd;
+  rmpcPackages = inputs.rmpc.packages.${pkgs.stdenv.hostPlatform.system};
 in {
   assertions = [
     {
@@ -17,7 +17,7 @@ in {
     }
   ];
 
-  packages = [pkgs.rmpc rmpcd pkgs.beets pkgs.yt-dlp pkgs.ffmpeg];
+  packages = [rmpcPackages.rmpc rmpcPackages.rmpcd pkgs.beets pkgs.yt-dlp pkgs.ffmpeg];
 
   xdg.config.files = {
     "rmpc/config.ron".text = ''
@@ -104,7 +104,7 @@ in {
 
     serviceConfig = {
       Type = "simple";
-      ExecStart = lib.getExe rmpcd;
+      ExecStart = lib.getExe rmpcPackages.rmpcd;
       Restart = "on-failure";
       RestartSec = 3;
     };
