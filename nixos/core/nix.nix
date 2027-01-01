@@ -20,6 +20,7 @@
     settings = {
       experimental-features = ["nix-command" "flakes"];
       substituters = ["http://localhost:9999"];
+      trusted-users = ["@wheel"];
     };
   };
 
