@@ -4,12 +4,13 @@
 
     ../../nixos/mango.nix
     ../../nixos/nvidia.nix
+    ../../nixos/nh.nix
     ../../nixos/fhs.nix
     ../../nixos/virtualisation.nix
     ../../nixos/gaming.nix
-    ../../nixos/nh.nix
-    ../../nixos/recorder.nix
     ../../nixos/localsend.nix
+    ../../nixos/portal.nix
+    ../../nixos/recorder.nix
   ];
 
   network = {
@@ -17,6 +18,11 @@
     wireless.enable = true;
   };
   audio.bluetooth.enable = true;
+
+  bootloader = {
+    secure.enable = true;
+    eac.enable = true;
+  };
 
   # GTX 1650 Turing
   hardware.graphics.nvidia = {
@@ -44,7 +50,7 @@
     };
   };
 
-  system.stateVersion = "25.05";
+  system.stateVersion = "26.11";
 
   hjem.users.deepz = {
     imports = [
